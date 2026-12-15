@@ -291,7 +291,10 @@ h1 em,h2 em,h3 em{color:var(--teal);background:linear-gradient(transparent 64%,r
 /* D14 Preguntas en tarjetas suaves con borde de color al abrir */
 .faq details{background:#fff;border:1px solid var(--line)!important;border-radius:18px;margin-bottom:12px;padding:0 18px;box-shadow:0 14px 30px -26px rgba(31,36,48,.5);transition:border-color .25s,background .25s}
 .faq details[open]{border-color:var(--teal)!important;background:var(--teals)}
-.faq{background:linear-gradient(180deg,#fff,var(--rosas) 45%,var(--rosas) 70%,#fff)}
+.faq{background:linear-gradient(180deg,#fff,var(--rosas) 40%);position:relative;padding-bottom:calc(clamp(40px,5vw,64px) + clamp(80px,9vw,150px))}
+/* La curva doble cierra la sección "Agenda tu valoración"; el footer no lleva líneas */
+.faq::after{content:"";position:absolute;left:0;right:0;bottom:0;height:clamp(80px,9vw,150px);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 150' preserveAspectRatio='none'%3E%3Cpath d='M0 118C360 44 720 160 1440 54V150H0Z' fill='%23fff'/%3E%3Cpath d='M0 118C360 44 720 160 1440 54' fill='none' stroke='%23b8955a' stroke-width='1.2' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M0 136C380 70 760 170 1440 80' fill='none' stroke='%230D7E82' stroke-width='1' opacity='.5' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;pointer-events:none}
+.ft>.curva{display:none}.ft{padding-top:clamp(40px,5vw,64px)}
 /* D15 Footer sin línea recta en todas las vistas */
 .ft{border-top:0}
 /* Ajustes pedidos 15 dic: más aire entre foto y texto en El spa, sin recuadro blanco del submenú en celular, ícono centrado en servicios */
