@@ -60,7 +60,7 @@ header .btn{min-height:44px;padding:0 22px;font-size:13px}
 .hero .w{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(36px,6vw,96px);align-items:center}
 .hero h1{margin-bottom:26px}
 .hero .lead{margin-bottom:38px}
-.hero .meta{margin-top:34px;font-size:14px;letter-spacing:.04em;color:var(--mute)}
+.hero .meta{margin-top:14px;line-height:1.6;font-size:14px;letter-spacing:.04em;color:var(--mute)}
 .curva{height:120px;overflow:hidden;opacity:.6}.curva svg{display:block;width:100%;height:100%}.curva.flip svg{transform:scaleX(-1)}
 @media(max-width:780px){.curva{height:80px}}
 .waves{position:absolute;left:0;bottom:0;width:100%;height:150px;pointer-events:none;opacity:.6}
@@ -118,12 +118,12 @@ header .btn{min-height:44px;padding:0 22px;font-size:13px}
 
 .tests{background:var(--rosa)}
 .tests .lbl{color:var(--ink)}
-.tgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px;margin-top:48px}
+.gcar{position:relative;margin-top:44px;display:flex;align-items:center;gap:10px}.gtrack{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:6px 2px 14px;scrollbar-width:none;flex:1}.gtrack::-webkit-scrollbar{display:none}.gcard{flex:0 0 calc((100% - 36px)/3);scroll-snap-align:start;background:#fff;border-radius:22px;padding:22px;text-align:left;box-shadow:0 6px 18px rgba(0,0,0,.07)}.gtop{display:flex;align-items:center;gap:12px}.gtop b{display:block;font-weight:500;font-size:15px}.gtop small{color:var(--mute);font-size:12px}.gav{width:38px;height:38px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-weight:500}.gst{color:#F4B400;letter-spacing:2px;margin:12px 0 8px}.gcard p{margin:0;font-size:15px;line-height:1.6}.garr{flex:none;width:38px;height:38px;border-radius:50%;border:1px solid var(--ink);background:transparent;font-size:22px;line-height:1;cursor:pointer;color:var(--ink)}@media(max-width:780px){.gcard{flex-basis:84%}.garr{display:none}}
 .q{text-align:center}
 .q::before{content:"\201C";display:block;font-family:var(--serif);font-size:72px;line-height:.6;color:#fff;margin-bottom:18px}
 .q blockquote{margin:0;font-family:var(--serif);font-style:italic;font-size:18px;line-height:1.6}
 .q cite{display:block;margin-top:16px;font:500 13px/1 Poppins,sans-serif;letter-spacing:.2em;text-transform:uppercase;font-style:normal;color:#5a4446}
-@media(max-width:780px){.tgrid{grid-template-columns:1fr}}
+
 
 .precios details{border-top:1px solid var(--line)}.precios details:last-child{border-bottom:1px solid var(--line)}
 summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 4px;font-family:var(--serif);font-size:20px}
@@ -142,7 +142,7 @@ details[open] summary::after{transform:rotate(-135deg)}
 @media(max-width:560px){.row,.thead{grid-template-columns:minmax(0,1fr) auto}.thead span:last-child{display:none}.row .m{grid-column:2}.row .m:not(:empty)::before{content:"Miembro ";color:var(--mute)}.row .d{grid-column:1/-1}}
 .note{font-size:13px;color:var(--mute);margin-top:18px}
 
-.memb{background:var(--teal);color:#fff;padding:clamp(28px,4vw,48px) 0;position:relative}.memb::before,.memb::after{content:"";position:absolute;left:-6%;right:-6%;height:84px;background:#fff;border-radius:50%;pointer-events:none}.memb::before{top:-42px}.memb::after{bottom:-42px}
+.memb{background:var(--teal);color:#fff;padding:clamp(64px,10vw,130px) 0;position:relative}.memb::before{top:0}.memb::after{bottom:0}
 .memb .in{position:relative;text-align:center;padding:clamp(56px,8vw,96px) 24px}
 .memb .in::before{content:"";position:absolute;inset:0;border:1px solid var(--gold);pointer-events:none}
 .memb .lbl{color:#fff}
@@ -179,7 +179,7 @@ header .w{flex-direction:column;align-items:center;justify-content:center;height
 @media(max-width:960px){header .w{position:relative}.burger{display:flex;flex-direction:column;justify-content:center;gap:5px;position:absolute;right:16px;top:16px;width:44px;height:44px;background:none;border:1px solid var(--gold);cursor:pointer;align-items:center}.burger span{display:block;width:20px;height:1.5px;background:var(--teal)}header nav{display:none}header.open nav{display:flex;flex-direction:column;gap:16px;text-align:center;font-size:14px;padding-bottom:8px}}
 header>.w>.btn{display:none}
 @media(max-width:960px){header.open nav .dd{display:flex;justify-content:center;align-self:stretch}}
-.vdlg{border:1px solid #A88B4A;padding:28px;max-width:360px;width:calc(100% - 32px);border-radius:0;color:inherit}.vdlg::backdrop{background:rgba(0,0,0,.35)}.vdlg h2{margin:0 0 16px;font-weight:400;font-size:22px}.vdlg .btn{display:block;text-align:center;margin:10px 0;padding:14px 16px;line-height:1.2}.vdlg .btn.lt{background:#fff;color:#0D7E82;border:1px solid #0D7E82}.vdlg button{background:none;border:0;text-decoration:underline;cursor:pointer;margin-top:8px}@media(max-width:560px){.hero{padding-top:24px}.hero .frame{max-width:200px}.hero h1{font-size:clamp(28px,8vw,36px);margin-bottom:16px}.hero .lead{margin-bottom:24px}}@media(max-width:960px){.dd-p{display:none!important}}.hero h1{text-wrap:balance;overflow-wrap:normal;font-size:clamp(30px,2.8vw,40px)}@media(max-width:560px){.hero h1{font-size:clamp(26px,7.6vw,32px)}}h3.h4{font-family:var(--serif);font-weight:400;font-size:18px;line-height:1;letter-spacing:.2em;text-transform:uppercase;color:var(--teal);margin:0 0 10px}
+.vdlg{border:1px solid #A88B4A;padding:28px;max-width:360px;width:calc(100% - 32px);border-radius:0;color:inherit}.vdlg::backdrop{background:rgba(0,0,0,.35)}.vdlg h2{margin:0 0 16px;font-weight:400;font-size:22px}.vdlg .btn{display:block;text-align:center;margin:10px 0;padding:14px 16px;line-height:1.2}.vdlg .btn.lt{background:#fff;color:#0D7E82;border:1px solid #0D7E82}.vdlg button{background:none;border:0;text-decoration:underline;cursor:pointer;margin-top:8px}@media(max-width:560px){.hero{padding-top:24px}.hero .frame{max-width:240px}.hero .htxt{width:100%;max-width:300px;margin-inline:auto}.hero .htxt .btn{width:100%;justify-content:center}.hero h1{font-size:clamp(28px,8vw,36px);margin-bottom:16px}.hero .lead{margin-bottom:24px}}@media(max-width:960px){.dd-p{display:none!important}}.hero h1{text-wrap:balance;overflow-wrap:normal;font-size:clamp(30px,2.8vw,40px)}@media(max-width:560px){.hero h1{font-size:clamp(26px,7.6vw,32px)}}h3.h4{font-family:var(--serif);font-weight:400;font-size:18px;line-height:1;letter-spacing:.2em;text-transform:uppercase;color:var(--teal);margin:0 0 10px}
 .dd{position:relative}
 .dd-p{overflow:visible;max-height:none;padding:22px 0 26px}
 .dd-p .dd-l{width:300px;margin:0;padding:0;list-style:none}
@@ -190,7 +190,7 @@ header>.w>.btn{display:none}
 .dd-p .dd-s a{display:block;padding:6px 0;font-size:14px;color:var(--ink)}
 .dd-p .dd-s a.dd-all{margin-top:6px;padding-top:10px;border-top:1px solid var(--line);color:var(--teal)}
 .ft-soc{display:flex;justify-content:center;flex-wrap:wrap;gap:12px 26px;margin-top:14px}.ft-soc a{display:inline-flex;align-items:center;gap:8px;color:var(--teal);font-weight:500}
-.tests{position:relative}.tests::before,.tests::after{content:"";position:absolute;left:-8%;right:-8%;height:64px;background:#fff;border-radius:50%;pointer-events:none}.tests::before{top:-30px}.tests::after{bottom:-30px}</style>
+.tests{position:relative}.tests::before,.tests::after,.memb::before,.memb::after{content:"";position:absolute;left:0;right:0;height:clamp(72px,7vw,110px);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 150' preserveAspectRatio='none'%3E%3Cpath d='M0 0H1440V54C720 160 360 44 0 118Z' fill='%23fff'/%3E%3Cpath d='M0 118C360 44 720 160 1440 54' fill='none' stroke='%23b8955a' stroke-width='1.5' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;pointer-events:none}.tests::after,.memb::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 150' preserveAspectRatio='none'%3E%3Cpath d='M0 118C360 44 720 160 1440 54V150H0Z' fill='%23fff'/%3E%3Cpath d='M0 118C360 44 720 160 1440 54' fill='none' stroke='%23b8955a' stroke-width='1.5' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E")}.tests>.w,.memb>.w{position:relative}.tests::before{top:0}.tests::after{bottom:0}</style>
 </head>
 <body>
 <header>
@@ -205,12 +205,12 @@ header>.w>.btn{display:none}
 <main id="inicio">
 <section class="hero">
   <div class="w">
-    <div>
+    <div class="htxt">
       
       <h1>CNC Wellness<br>Med Spa en <em style="white-space:nowrap">Greenacres, FL</em></h1>
       <p class="lead">Un lugar para cuidar de ti.</p>
       <a class="btn" href="#valorar" data-val="1">Agenda tu valoración</a>
-      <p class="meta">Valoración personalizada · $20, abonable a tu tratamiento</p>
+      <p class="meta">Valoración personalizada · $20<br>abonable a tu tratamiento</p>
     </div>
     <div class="frame"><div class="port"><img fetchpriority="high" decoding="async" src="img/hero-andrea.webp" alt="Andrea Cedeño, fundadora de C&amp;C Wellness Med Spa"></div></div>
   </div>
@@ -272,10 +272,11 @@ header>.w>.btn{display:none}
   <div class="w c">
     <span class="lbl">Testimonios</span>
     <h2>Lo que dicen de <em>nosotras</em></h2>
-    <div class="tgrid">
-      <div class="q"><blockquote>Aquí irá una reseña real de Google, con el permiso de la clienta.</blockquote><cite>Pendiente</cite></div>
-      <div class="q"><blockquote>Nombre o inicial, el tratamiento y una frase corta sobre su experiencia.</blockquote><cite>Pendiente</cite></div>
-      <div class="q"><blockquote>Sin fotos de antes y después sin autorización por escrito.</blockquote><cite>Pendiente</cite></div>
+    <!-- shortcut: tarjetas de ejemplo; reemplazar por las reseñas reales de Google (widget o API) cuando se vincule el perfil -->
+    <div class="gcar" aria-roledescription="carrusel" aria-label="Reseñas de Google">
+      <button class="garr" type="button" data-d="-1" aria-label="Anterior">‹</button>
+      <div class="gtrack" tabindex="0"><article class="gcard"><div class="gtop"><span class="gav" aria-hidden="true">G</span><div><b>Reseña de ejemplo</b><small>Google</small></div></div><div class="gst" aria-label="Calificación de ejemplo">★★★★★</div><p>Aquí aparecerá una reseña real de Google de una clienta de C&amp;C.</p></article><article class="gcard"><div class="gtop"><span class="gav" aria-hidden="true">G</span><div><b>Reseña de ejemplo</b><small>Google</small></div></div><div class="gst" aria-label="Calificación de ejemplo">★★★★★</div><p>Espacio para el texto de una reseña de Google, tal como la escribió la clienta.</p></article><article class="gcard"><div class="gtop"><span class="gav" aria-hidden="true">G</span><div><b>Reseña de ejemplo</b><small>Google</small></div></div><div class="gst" aria-label="Calificación de ejemplo">★★★★★</div><p>Cuando se conecte Google, este carrusel mostrará las reseñas reales y su calificación.</p></article><article class="gcard"><div class="gtop"><span class="gav" aria-hidden="true">G</span><div><b>Reseña de ejemplo</b><small>Google</small></div></div><div class="gst" aria-label="Calificación de ejemplo">★★★★★</div><p>Aquí se verá el nombre que aparece en Google y una frase sobre su experiencia.</p></article><article class="gcard"><div class="gtop"><span class="gav" aria-hidden="true">G</span><div><b>Reseña de ejemplo</b><small>Google</small></div></div><div class="gst" aria-label="Calificación de ejemplo">★★★★★</div><p>Ejemplo de tarjeta: estrellas, texto de la reseña y fecha de publicación.</p></article></div>
+      <button class="garr" type="button" data-d="1" aria-label="Siguiente">›</button>
     </div>
   </div>
 </section>
@@ -404,5 +405,6 @@ function route(){
 history.scrollRestoration='manual';addEventListener('hashchange',route);route();
 }
 </script>
+<script>document.querySelectorAll('.garr').forEach(b=>b.onclick=()=>{const t=b.parentNode.querySelector('.gtrack');t.scrollBy({left:b.dataset.d*t.querySelector('.gcard').offsetWidth*1.05})})</script>
 </body>
 </html>
