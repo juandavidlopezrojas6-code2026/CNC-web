@@ -286,8 +286,13 @@ h1 em,h2 em,h3 em{color:var(--teal);background:linear-gradient(transparent 64%,r
 .faq details{background:#fff;border:1px solid var(--line)!important;border-radius:18px;margin-bottom:12px;padding:0 18px;box-shadow:0 14px 30px -26px rgba(31,36,48,.5);transition:border-color .25s,background .25s}
 .faq details[open]{border-color:var(--teal)!important;background:var(--teals)}
 .faq{background:linear-gradient(180deg,#fff,var(--rosas) 45%,var(--rosas) 70%,#fff)}
-/* D15 Footer sin línea recta en el inicio: solo quedan las curvas (en servicios sigue la línea porque allí no hay curva) */
-body:has(#inicio:not([hidden])) .ft{border-top:0}
+/* D15 Footer sin línea recta en todas las vistas */
+.ft{border-top:0}
+/* Ajustes pedidos 15 dic: más aire entre foto y texto en El spa, sin recuadro blanco del submenú en celular, ícono centrado en servicios */
+.space .w{gap:clamp(44px,6vw,80px)}
+@media(max-width:780px){.space .side{margin-top:20px}}
+@media(max-width:960px){.dd-p{display:none!important}}
+.sub .head svg{display:block;margin-left:auto;margin-right:auto}
 /* D16 Aparición suave de los bloques al bajar */
 .rv{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
 .rv.in{opacity:1;transform:none}
