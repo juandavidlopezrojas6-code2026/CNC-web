@@ -207,6 +207,89 @@ header>.w>.btn{display:none}
 .dd-p .dd-s a.dd-all{margin-top:6px;padding-top:10px;border-top:1px solid var(--line);color:var(--teal)}
 .ft-soc{display:flex;justify-content:center;flex-wrap:wrap;gap:12px 26px;margin-top:14px}.ft-soc a{display:inline-flex;align-items:center;gap:8px;color:var(--teal);font-weight:500}
 .tests{position:relative;padding:clamp(130px,17vw,240px) 0}.tests::before,.tests::after,.memb::before,.memb::after{content:"";position:absolute;left:0;right:0;height:clamp(72px,7vw,110px);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 150' preserveAspectRatio='none'%3E%3Cpath d='M0 0H1440V54C720 160 360 44 0 118Z' fill='%23fff'/%3E%3Cpath d='M0 118C360 44 720 160 1440 54' fill='none' stroke='%23b8955a' stroke-width='1.5' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;pointer-events:none}.tests::after,.memb::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 150' preserveAspectRatio='none'%3E%3Cpath d='M0 118C360 44 720 160 1440 54V150H0Z' fill='%23fff'/%3E%3Cpath d='M0 118C360 44 720 160 1440 54' fill='none' stroke='%23b8955a' stroke-width='1.5' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E")}.tests>.w,.memb>.w{position:relative}.tests::before{top:0}.tests::after{bottom:0}</style>
+<style id="version-color">
+/* ===== Versión alterna "más color" (propuesta para Andrea). Cada detalle va numerado: D1…D16 ===== */
+:root{--teal2:#0a6669;--lavs:#f3eff3;--rosas:#f6ebea;--teals:#e9f4f4}
+/* D1 Barra de lectura con los 3 colores de la marca */
+#d1bar{position:fixed;top:0;left:0;height:3px;width:100%;z-index:20;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--teal),var(--lav),var(--rosa));pointer-events:none}
+/* D2 Portada con fondo de color suave y patrón de símbolos tono sobre tono */
+.hero{background:linear-gradient(160deg,var(--lavs) 0%,#fff 55%,var(--teals) 100%);overflow:hidden}
+.hero::before{content:"";position:absolute;top:0;bottom:0;right:0;width:min(46%,560px);background:url(img/simbolo-lav.webp) 0 0/64px auto repeat;opacity:.13;-webkit-mask:linear-gradient(90deg,transparent,#000 40%);mask:linear-gradient(90deg,transparent,#000 40%);pointer-events:none}
+.hero .w{position:relative}
+/* D3 Arco de la foto con capas de color (verde y rosa) */
+.hero .frame{isolation:isolate}
+.hero .frame::before{border:1.5px solid var(--teal)}
+.hero .frame::after{content:"";position:absolute;inset:18px -18px -18px 18px;border-radius:999px 999px 0 0;background:linear-gradient(170deg,var(--rosa),var(--lav));opacity:.55;z-index:-1}
+.hero .port{background:linear-gradient(170deg,var(--lav),var(--rosa))}
+/* D4 Palabra clave de cada título en verde con subrayado rosa */
+h1 em,h2 em,h3 em{color:var(--teal);background:linear-gradient(transparent 64%,rgba(210,173,172,.5) 64% 92%,transparent 92%);padding:0 .08em}
+/* D5 Etiquetas en forma de píldora con punto dorado */
+.lbl{display:inline-flex;align-items:center;gap:10px;background:rgba(13,126,130,.09);padding:9px 16px 9px 14px;border-radius:999px;letter-spacing:.18em}
+.lbl::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold);flex:none}
+.lbl::after{display:none}
+.sub .head .lbl{display:inline-flex;flex-direction:row}
+.memb .lbl{background:rgba(255,255,255,.16)}
+.tests .lbl{background:rgba(255,255,255,.6)}
+/* D6 Botones redondeados con degradado y brillo */
+.btn{border-radius:999px;background:linear-gradient(135deg,#12959a,var(--teal) 45%,var(--teal2));box-shadow:0 12px 26px -14px rgba(13,126,130,.8);position:relative;overflow:hidden;transition:transform .25s,box-shadow .25s}
+.btn::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);transition:left .6s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 16px 30px -14px rgba(13,126,130,.9);background:linear-gradient(135deg,#12959a,var(--teal) 45%,var(--teal2))}
+.btn:hover::after{left:120%}
+.btn.lt{background:#fff;color:var(--teal);box-shadow:0 12px 26px -14px rgba(0,0,0,.5)}.btn.lt:hover{background:#fff}
+/* D7 Familias de servicios en tarjetas de color */
+.fam{border-top:0;border-radius:30px;padding:30px 22px 32px;transition:transform .3s,box-shadow .3s;box-shadow:0 22px 44px -34px rgba(31,36,48,.45)}
+.fam:nth-child(1){background:linear-gradient(180deg,var(--teals),#fff)}
+.fam:nth-child(2){background:linear-gradient(180deg,#efe9f0,#fff)}
+.fam:nth-child(3){background:linear-gradient(180deg,var(--rosas),#fff)}
+.fam:hover{transform:translateY(-6px);box-shadow:0 30px 50px -30px rgba(31,36,48,.5)}
+.fam-ph{box-shadow:0 0 0 6px #fff,0 18px 30px -18px rgba(31,36,48,.5)}
+.fam li{border-top-color:rgba(31,36,48,.08)}
+/* D8 "El spa" sobre fondo lavanda con patrón de símbolos */
+.space{background:linear-gradient(180deg,#fff,var(--lavs) 30%,var(--lavs) 70%,#fff);position:relative;overflow:hidden}
+.space::before{content:"";position:absolute;inset:0 auto 0 0;width:38%;background:url(img/simbolo-lav.webp) 0 0/58px auto repeat;opacity:.12;-webkit-mask:linear-gradient(270deg,transparent,#000 50%);mask:linear-gradient(270deg,transparent,#000 50%);pointer-events:none}
+.space .w{position:relative}
+.space .big{box-shadow:16px 16px 0 var(--rosa)}
+/* D9 Franja de confianza en verde de la marca */
+.trust{background:linear-gradient(90deg,var(--teal2),var(--teal),var(--teal2))}
+.trk li{color:#fff}.trk span{color:#fff}
+/* D10 Equipo con un aro de color distinto para cada persona */
+.team .port{box-shadow:0 0 0 6px #fff,0 0 0 8px var(--c,var(--teal))}
+.team>div:nth-child(1){--c:var(--teal)}.team>div:nth-child(2){--c:var(--lav)}.team>div:nth-child(3){--c:var(--rosa)}
+.team h3{color:var(--teal)}
+/* D11 Testimonios con degradado rosa a lavanda y comillas doradas */
+.tests{background:linear-gradient(135deg,#e7cfce,var(--rosa) 40%,#cdbfce)}
+.gcard{position:relative;box-shadow:0 24px 40px -26px rgba(31,36,48,.55)!important}
+.tests h2 em{color:#0a5f63;background:linear-gradient(transparent 64%,rgba(255,255,255,.55) 64% 92%,transparent 92%)}
+.gtrack{padding-bottom:40px}
+.gcard::after{content:"\201D";position:absolute;top:4px;right:18px;font:400 64px/1 var(--serif);color:var(--gold);opacity:.55}
+/* D12 Tecnología InMode con tarjetas más profundas y degradados */
+.tec{background:linear-gradient(180deg,#fff,var(--teals) 50%,#fff)}
+.tec-i{border:0;box-shadow:0 26px 50px -32px rgba(31,36,48,.55)}
+.tec-i:hover{transform:translateY(-8px);box-shadow:0 36px 60px -30px rgba(13,126,130,.55)}
+.tec-i:nth-child(1) .tec-a{background:linear-gradient(160deg,#16a2a7,var(--teal) 60%,var(--teal2))}
+.tec-i:nth-child(2) .tec-a{background:linear-gradient(160deg,#bdb1be,var(--lav) 60%,#8b7f8c)}
+.tec-i:nth-child(3) .tec-a{background:linear-gradient(160deg,#e6c7c6,var(--rosa) 60%,#bf9796)}
+.tec-a svg{filter:drop-shadow(0 6px 10px rgba(0,0,0,.18))}
+/* D13 Membresía con brillo y patrón de símbolos en blanco */
+.memb{background:radial-gradient(120% 90% at 20% 10%,#14a0a5,var(--teal) 45%,var(--teal2));overflow:hidden}
+.memb .in{background:url(img/simbolo-blanco.webp) 0 0/70px auto repeat;background-color:transparent}
+.memb .in::after{content:"";position:absolute;inset:0;background:radial-gradient(closest-side,var(--teal) 55%,rgba(13,126,130,.88));pointer-events:none}
+.memb .in{border-radius:32px}.memb .in::before{border-radius:32px}
+.memb .in>*{position:relative;z-index:1}
+/* D14 Preguntas en tarjetas suaves con borde de color al abrir */
+.faq details{background:#fff;border:1px solid var(--line)!important;border-radius:18px;margin-bottom:12px;padding:0 18px;box-shadow:0 14px 30px -26px rgba(31,36,48,.5);transition:border-color .25s,background .25s}
+.faq details[open]{border-color:var(--teal)!important;background:var(--teals)}
+.faq{background:linear-gradient(180deg,#fff,var(--rosas) 45%,var(--rosas) 70%,#fff)}
+/* D15 Footer con franja de los 3 colores de la marca */
+.ft{border-top:0;position:relative}
+.ft::before{content:"";position:absolute;top:0;left:0;right:0;height:5px;background:linear-gradient(90deg,var(--teal),var(--lav),var(--rosa),var(--teal))}
+/* D16 Aparición suave de los bloques al bajar */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}}
+/* Números de los detalles: solo con ?n=1 en el link */
+.dnum{position:absolute;z-index:30;top:10px;left:10px;width:34px;height:34px;border-radius:50%;background:#1f2430;color:#fff;font:600 15px/34px Poppins,sans-serif;text-align:center;box-shadow:0 0 0 3px #fff,0 4px 12px rgba(0,0,0,.35);letter-spacing:0;pointer-events:none}
+</style>
 </head>
 <body>
 <header>
@@ -406,5 +489,20 @@ history.scrollRestoration='manual';addEventListener('hashchange',route);route();
 }
 </script>
 <script>document.addEventListener('click',e=>{const b=e.target.closest('.garr');if(!b)return;const t=b.parentNode.querySelector('.gtrack');t.scrollBy({left:b.dataset.d*t.querySelector('.gcard').offsetWidth*1.05})})</script>
+<script>
+{
+// D1 barra de lectura
+const b=document.createElement('div');b.id='d1bar';document.body.appendChild(b);
+const up=()=>{const h=document.documentElement;b.style.transform='scaleX('+(h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight))+')'};addEventListener('scroll',up,{passive:true});up();
+// D16 aparición al bajar (se vuelve a aplicar al cambiar de vista)
+const io='IntersectionObserver' in window&&new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+const rv=()=>{if(!io)return;document.querySelectorAll('main:not([hidden]) :is(section h2,section .lead,.fam,.tec-i,.team>div,.gcar,.faq details,.space .big,.excel-f figure,.cat,.facts)').forEach(el=>{if(!el.classList.contains('rv')){el.classList.add('rv');io.observe(el)}})};
+rv();addEventListener('hashchange',()=>setTimeout(rv,30));
+// Números de los detalles con ?n=1
+if(/[?&]n=1/.test(location.search)){const M=[[2,'.hero'],[3,'.hero .frame'],[4,'#servicios h2'],[5,'#servicios .lbl'],[6,'.hero .btn'],[7,'.fam'],[8,'.space'],[9,'.trust'],[10,'.team>div'],[11,'.tests'],[12,'.tec'],[13,'.memb'],[14,'.faq'],[15,'.ft'],[16,'.tec-g']];
+ const put=(n,el)=>{if(!el)return;if(getComputedStyle(el).position==='static')el.style.position='relative';const s=document.createElement('span');s.className='dnum';s.textContent=n;el.appendChild(s)};
+ M.forEach(([n,q])=>put(n,document.querySelector(q)));const s=document.createElement('span');s.className='dnum';s.textContent=1;s.style.cssText='position:fixed;top:8px;left:8px';document.body.appendChild(s);document.querySelectorAll('.rv').forEach(e=>e.classList.add('in'))}
+}
+</script>
 </body>
 </html>
