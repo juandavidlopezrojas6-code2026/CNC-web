@@ -214,8 +214,10 @@ header>.w>.btn{display:none}
 #d1bar{position:fixed;top:0;left:0;height:3px;width:100%;z-index:20;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--teal),var(--lav),var(--rosa));pointer-events:none}
 /* D2 Portada con fondo de color suave y patrón de símbolos tono sobre tono */
 .hero{background:linear-gradient(160deg,var(--lavs) 0%,#fff 55%,var(--teals) 100%);overflow:hidden}
-.hero::before{content:"";position:absolute;top:0;bottom:0;right:0;width:min(46%,560px);background:url(img/simbolo-lav.webp) 0 0/64px auto repeat;opacity:.13;-webkit-mask:linear-gradient(90deg,transparent,#000 40%);mask:linear-gradient(90deg,transparent,#000 40%);pointer-events:none}
-.hero .w{position:relative}
+.hero::before{content:"";position:absolute;top:0;bottom:0;right:0;width:min(46%,560px);background:url(img/simbolo-lav.webp) 0 0/64px auto repeat;opacity:.07;-webkit-mask:linear-gradient(90deg,transparent,#000 40%);mask:linear-gradient(90deg,transparent,#000 40%);pointer-events:none}
+.hero .w{position:relative;z-index:1}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:150px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 150' preserveAspectRatio='none'%3E%3Cpath d='M0 118C360 44 720 160 1440 54V150H0Z' fill='%23fff'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;pointer-events:none}
+.hero .waves{z-index:2}
 /* D3 Arco de la foto con capas de color (verde y rosa) */
 .hero .frame{isolation:isolate}
 .hero .frame::before{border:1.5px solid var(--teal)}
@@ -246,7 +248,7 @@ h1 em,h2 em,h3 em{color:var(--teal);background:linear-gradient(transparent 64%,r
 .fam li{border-top-color:rgba(31,36,48,.08)}
 /* D8 "El spa" sobre fondo lavanda con patrón de símbolos */
 .space{background:linear-gradient(180deg,#fff,var(--lavs) 30%,var(--lavs) 70%,#fff);position:relative;overflow:hidden}
-.space::before{content:"";position:absolute;inset:0 auto 0 0;width:38%;background:url(img/simbolo-lav.webp) 0 0/58px auto repeat;opacity:.12;-webkit-mask:linear-gradient(270deg,transparent,#000 50%);mask:linear-gradient(270deg,transparent,#000 50%);pointer-events:none}
+.space::before{content:"";position:absolute;inset:0 auto 0 0;width:38%;background:url(img/simbolo-lav.webp) 0 0/58px auto repeat;opacity:.07;-webkit-mask:linear-gradient(270deg,transparent,#000 50%);mask:linear-gradient(270deg,transparent,#000 50%);pointer-events:none}
 .space .w{position:relative}
 .space .big{box-shadow:16px 16px 0 var(--rosa)}
 /* D9 Franja de confianza en verde de la marca */
@@ -273,7 +275,7 @@ h1 em,h2 em,h3 em{color:var(--teal);background:linear-gradient(transparent 64%,r
 .tec-a img{position:absolute;left:50%;bottom:6%;height:80%;width:auto;max-width:78%;object-fit:contain;transform:translateX(-50%);filter:drop-shadow(0 16px 16px rgba(0,0,0,.3)) drop-shadow(0 3px 5px rgba(0,0,0,.18));transition:transform .35s}
 .tec-i:hover .tec-a img{transform:translateX(-50%) translateY(-6px) rotate(-2deg)}
 /* D13 Membresía con brillo y patrón de símbolos en blanco que sigue la curva de la franja */
-.memb{background:radial-gradient(120% 90% at 20% 10%,rgba(20,160,165,.86),rgba(13,126,130,.9) 45%,rgba(10,102,105,.94)),url(img/simbolo-blanco.webp) 0 0/70px auto repeat,var(--teal);overflow:hidden}
+.memb{background:radial-gradient(120% 90% at 20% 10%,rgba(20,160,165,.92),rgba(13,126,130,.94) 45%,rgba(10,102,105,.96)),url(img/simbolo-blanco.webp) 0 0/70px auto repeat,var(--teal);overflow:hidden}
 /* D14 Preguntas en tarjetas suaves con borde de color al abrir */
 .faq details{background:#fff;border:1px solid var(--line)!important;border-radius:18px;margin-bottom:12px;padding:0 18px;box-shadow:0 14px 30px -26px rgba(31,36,48,.5);transition:border-color .25s,background .25s}
 .faq details[open]{border-color:var(--teal)!important;background:var(--teals)}
