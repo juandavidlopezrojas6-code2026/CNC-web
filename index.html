@@ -276,6 +276,12 @@ h1 em,h2 em,h3 em{color:var(--teal);background:linear-gradient(transparent 64%,r
 .tec-i:hover .tec-a img{transform:translateX(-50%) translateY(-6px) rotate(-2deg)}
 /* D13 Membresía con brillo y patrón de símbolos en blanco que sigue la curva de la franja */
 .memb{background:radial-gradient(ellipse 55% 60% at 50% 50%,#0D7E82 45%,rgba(13,126,130,0) 100%),radial-gradient(120% 90% at 20% 10%,rgba(20,160,165,.95),rgba(13,126,130,.96) 45%,rgba(10,102,105,.97)),url(img/simbolo-blanco.webp) 0 0/70px auto repeat,var(--teal);overflow:hidden}
+/* D13b Franja de membresía con la misma curva doble (dorada y verde) de la portada, arriba y abajo */
+.memb::before,.memb::after{height:150px}
+.memb::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 150' preserveAspectRatio='none'%3E%3Cpath d='M0 0H1440V54C720 160 360 44 0 118Z' fill='%23fff'/%3E%3Cpath d='M0 118C360 44 720 160 1440 54' fill='none' stroke='%23b8955a' stroke-width='1.2' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M0 98C380 24 760 132 1440 30' fill='none' stroke='%230D7E82' stroke-width='1' opacity='.5' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E")}
+.memb::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 150' preserveAspectRatio='none'%3E%3Cpath d='M0 118C360 44 720 160 1440 54V150H0Z' fill='%23fff'/%3E%3Cpath d='M0 118C360 44 720 160 1440 54' fill='none' stroke='%23b8955a' stroke-width='1.2' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M0 136C380 70 760 170 1440 80' fill='none' stroke='%230D7E82' stroke-width='1' opacity='.5' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E")}
+.memb{padding:clamp(150px,14vw,190px) 0}
+@media(max-width:780px){.memb::before,.memb::after{height:80px}.memb{padding:110px 0}}
 /* D14 Preguntas en tarjetas suaves con borde de color al abrir */
 .faq details{background:#fff;border:1px solid var(--line)!important;border-radius:18px;margin-bottom:12px;padding:0 18px;box-shadow:0 14px 30px -26px rgba(31,36,48,.5);transition:border-color .25s,background .25s}
 .faq details[open]{border-color:var(--teal)!important;background:var(--teals)}
