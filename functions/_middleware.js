@@ -1,7 +1,7 @@
-// Páginas reales del sitio: /<página>-cc-wellness-med-spa-greenacres sirven index.html con su propio
+// Páginas reales del sitio: /<página> (ej. /morpheus8) sirven index.html con su propio
 // título, descripción y canonical (el JS del navegador pinta la vista). Los datos salen de index.html
 // (P, CAT y SEO), así que no hay que regenerar nada al editar la web. /sitemap.xml se arma aquí mismo.
-const SUF = '-cc-wellness-med-spa-greenacres', BASE = 'https://www.cncwellnessmedspa.com', FIN = ' en Greenacres, FL | C&C Wellness Med Spa';
+const SUF = '', BASE = 'https://www.cncwellnessmedspa.com', FIN = ' en Greenacres, FL | C&C Wellness Med Spa';
 const sl = n => n.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 export function paginas(html) {
@@ -20,7 +20,7 @@ export function paginas(html) {
 let cache;
 export async function onRequest({ request, next, env }) {
   const url = new URL(request.url), path = url.pathname.replace(/\/+$/, '');
-  if (path !== '/sitemap.xml' && !path.endsWith(SUF)) return next();
+  if (!path || path.includes('.') && path !== '/sitemap.xml') return next(); // inicio y archivos (img, css...) van directo
   if (!cache) { const html = await (await env.ASSETS.fetch(new URL('/', url))).text(); cache = { html, pg: paginas(html) }; }
   if (path === '/sitemap.xml') {
     const urls = ['/', ...Object.entries(cache.pg).filter(([, v]) => !v[2]).map(([k]) => k)];
