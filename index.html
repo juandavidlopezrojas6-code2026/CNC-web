@@ -231,7 +231,7 @@ header>.w>.btn{display:none}
 .dd-p .dd-s a.dd-all{margin-top:6px;padding-top:10px;border-top:1px solid var(--line);color:var(--teal)}
 .ft-soc{display:flex;justify-content:center;flex-wrap:wrap;gap:12px 26px;margin-top:14px}.ft-soc a{display:inline-flex;align-items:center;gap:8px;color:var(--teal);font-weight:500}
 .tests{position:relative;padding:clamp(130px,17vw,240px) 0}.tests::before,.tests::after,.memb::before,.memb::after{content:"";position:absolute;left:0;right:0;height:clamp(72px,7vw,110px);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 150' preserveAspectRatio='none'%3E%3Cpath d='M0 0H1440V54C720 160 360 44 0 118Z' fill='%23fff'/%3E%3Cpath d='M0 118C360 44 720 160 1440 54' fill='none' stroke='%23b8955a' stroke-width='1.5' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;pointer-events:none}.tests::after,.memb::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 150' preserveAspectRatio='none'%3E%3Cpath d='M0 118C360 44 720 160 1440 54V150H0Z' fill='%23fff'/%3E%3Cpath d='M0 118C360 44 720 160 1440 54' fill='none' stroke='%23b8955a' stroke-width='1.5' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E")}.tests>.w,.memb>.w{position:relative}.tests::before{top:0}.tests::after{bottom:0}.fnav{display:none}
-@media(max-width:860px){.fams{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;padding:4px 2px 24px}.fams::-webkit-scrollbar{display:none}.fams>.fam{flex:0 0 calc(100%/1.1);scroll-snap-align:start}.fams>.fam:hover{transform:none}
+@media(max-width:860px){.mcar{display:flex!important;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;padding:4px 2px 24px;max-width:none!important;padding-bottom:48px!important;margin-bottom:-20px}.mcar::-webkit-scrollbar{display:none}.mcar>*{flex:0 0 calc(100%/1.1);scroll-snap-align:start}.mcar>*:hover{transform:none!important}
 .fnav{display:flex;justify-content:center;gap:14px;margin-top:6px}.fbtn{width:38px;height:38px;border-radius:50%;border:1px solid var(--ink);background:transparent;font-size:22px;line-height:1;color:var(--ink);cursor:pointer}}
 </style>
 <style id="version-color">
@@ -370,7 +370,7 @@ h1 em,h2 em,h3 em{color:var(--teal);background:linear-gradient(transparent 64%,r
     <span class="lbl">Servicios</span>
     <h2>Tratamientos de piel, inyectables y <em>bienestar</em><br>en Greenacres</h2>
     <p class="lead">Tres caminos, una misma idea: que te veas y te sientas como tú, en tu mejor versión.</p>
-    <div class="fams" id="fams"></div>
+    <div class="fams mcar" id="fams"></div>
     <div class="fnav" aria-hidden="false"><button class="fbtn" type="button" data-d="-1" aria-label="Anterior">‹</button><button class="fbtn" type="button" data-d="1" aria-label="Siguiente">›</button></div>
     <div class="excel"><div class="excel-t"><span class="lbl">Nuestro estándar</span><h3>Cuidado de <em>excelencia</em></h3><p>En C&amp;C cada tratamiento se hace con atención, con productos de calidad y tecnología de punta. Nos enfocamos en tu piel, tus metas y tu comodidad, y te explicamos cada paso antes de empezar.</p></div><div class="excel-f"><figure><img loading="lazy" decoding="async" src="img/mascarilla-morada.webp" alt="Tratamiento facial con mascarilla morada"></figure><figure><img loading="lazy" decoding="async" src="img/lampara-heic.webp" alt="Cabina con lámpara de arco y vapor"></figure></div></div>
   </div>
@@ -431,11 +431,12 @@ h1 em,h2 em,h3 em{color:var(--teal);background:linear-gradient(transparent 64%,r
 <section class="tec" id="tecnologia">
   <div class="w">
     <div class="c"><span class="lbl">Tecnología</span><img class="tec-logo" src="img/inmode-logo.png" width="292" height="36" alt="InMode"><h2>Tecnología para tu <em>piel</em></h2><p class="lead">Equipos de tecnología InMode para cuidar tu piel. En tu valoración revisamos tu caso y te decimos si es una buena opción para ti.</p></div>
-    <div class="tec-g">
+    <div class="tec-g mcar">
       <a class="tec-i" href="#/servicios/inmode/morpheus8-treatment"><div class="tec-a"><img loading="lazy" decoding="async" src="img/inmode-morpheus8.webp" alt="Pieza de mano Morpheus8 Burst de InMode"></div><div class="tec-b"><h3>Morpheus8 Burst</h3><p>Radiofrecuencia con microagujas que trabaja en profundidad para reafirmar y suavizar la textura.</p><div class="p"><span>Desde</span><b>$750</b></div><span class="go">Ver tratamiento →</span></div></a>
       <a class="tec-i" href="#/servicios/inmode/ipl-photofacial"><div class="tec-a"><img loading="lazy" decoding="async" src="img/inmode-lumecca.webp" alt="Pieza de mano Lumecca Peak de InMode"></div><div class="tec-b"><h3>Lumecca Peak IPL</h3><p>Luz pulsada pensada para manchas, daño solar, rojeces y tono desigual.</p><div class="p"><span>Desde</span><b>$250</b></div><span class="go">Ver tratamiento →</span></div></a>
       <a class="tec-i" href="#/servicios/inmode/forma-skin-tightening"><div class="tec-a"><img loading="lazy" decoding="async" src="img/inmode-forma.webp" alt="Piezas de mano Forma y Forma Plus de InMode"></div><div class="tec-b"><h3>Forma &amp; Plus</h3><p>Radiofrecuencia suave y no invasiva para tensar la piel, sin tiempo de recuperación.</p><div class="p"><span>Desde</span><b>$150</b></div><span class="go">Ver tratamiento →</span></div></a>
     </div>
+    <div class="fnav" aria-hidden="false"><button class="fbtn" type="button" data-d="-1" aria-label="Anterior">‹</button><button class="fbtn" type="button" data-d="1" aria-label="Siguiente">›</button></div>
     <p class="note" style="text-align:center;margin-top:28px">Precios desde, en USD. Tu plan se define en la valoración ($20, abonable a tu tratamiento). Los resultados varían de persona a persona.</p>
   </div>
 </section>
@@ -559,11 +560,11 @@ if(/[?&]n=1/.test(location.search)){const M=[[2,'.hero'],[3,'.hero .frame'],[4,'
 }
 </script>
 <style>#gt_float_wrapper .gt_float_switcher{transform:scale(.6);transform-origin:bottom left}</style>
-<script>{const t=document.getElementById('fams'),mq=matchMedia('(max-width:860px)');let stop=false;
-const go=d=>{const c=t.querySelector('.fam');if(!c)return;const w=c.offsetWidth+14,n=Math.round(t.scrollLeft/w),last=t.children.length-1;t.scrollTo({left:Math.max(0,Math.min(last,d===0?(n>=last?0:n+1):n+d))*w})};
-document.querySelector('.fnav').addEventListener('click',e=>{const b=e.target.closest('.fbtn');if(b){stop=true;go(+b.dataset.d)}});
+<script>document.querySelectorAll('.mcar').forEach(t=>{const nav=t.nextElementSibling,mq=matchMedia('(max-width:860px)');let stop=false;
+const go=d=>{const c=t.firstElementChild;if(!c)return;const w=c.offsetWidth+14,n=Math.round(t.scrollLeft/w),last=t.children.length-1;t.scrollTo({left:Math.max(0,Math.min(last,d===0?(n>=last?0:n+1):n+d))*w})};
+nav.addEventListener('click',e=>{const b=e.target.closest('.fbtn');if(b){stop=true;go(+b.dataset.d)}});
 ['touchstart','pointerdown','wheel'].forEach(ev=>t.addEventListener(ev,()=>stop=true,{passive:true}));
-setInterval(()=>{if(!stop&&mq.matches&&!document.hidden)go(0)},7000)}</script>
+setInterval(()=>{if(!stop&&mq.matches&&!document.hidden)go(0)},7000)})</script>
 <div class="gtranslate_wrapper"></div>
 <script>window.gtranslateSettings = {"default_language":"es","native_language_names":true,"languages":["es","en"],"detect_browser_language":true,"wrapper_selector":".gtranslate_wrapper","float_switcher_open_direction":"bottom","alt_flags":{"en":"usa","es":"mexico"}}</script>
 <script src="https://cdn.gtranslate.net/widgets/latest/float.js" defer></script>
