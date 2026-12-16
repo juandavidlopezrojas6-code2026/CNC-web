@@ -559,14 +559,14 @@ if(/[?&]n=1/.test(location.search)){const M=[[2,'.hero'],[3,'.hero .frame'],[4,'
  M.forEach(([n,q])=>put(n,document.querySelector(q)));const s=document.createElement('span');s.className='dnum';s.textContent=1;s.style.cssText='position:fixed;top:8px;left:8px';document.body.appendChild(s);document.querySelectorAll('.rv').forEach(e=>e.classList.add('in'))}
 }
 </script>
-<style>#gt_float_wrapper .gt_float_switcher{transform:scale(.6);transform-origin:bottom left}</style>
+<style>#gt_float_wrapper .gt_float_switcher{transform:scale(.6);transform-origin:bottom right;background:#0D7E82;border-radius:8px;overflow:hidden}#gt_float_wrapper .gt-selected,#gt_float_wrapper .gt_options{background:#0D7E82!important}#gt_float_wrapper .gt-current-lang,#gt_float_wrapper .gt_options a{color:#fff!important}#gt_float_wrapper .gt_options a:hover{background:#0a6467!important}#gt_float_wrapper .gt_float_switcher-arrow{filter:brightness(0) invert(1)}</style>
 <script>document.querySelectorAll('.mcar').forEach(t=>{const nav=t.nextElementSibling,mq=matchMedia('(max-width:860px)');let stop=false;
 const go=d=>{const c=t.firstElementChild;if(!c)return;const w=c.offsetWidth+14,n=Math.round(t.scrollLeft/w),last=t.children.length-1;t.scrollTo({left:Math.max(0,Math.min(last,d===0?(n>=last?0:n+1):n+d))*w})};
 nav.addEventListener('click',e=>{const b=e.target.closest('.fbtn');if(b){stop=true;go(+b.dataset.d)}});
 ['touchstart','pointerdown','wheel'].forEach(ev=>t.addEventListener(ev,()=>stop=true,{passive:true}));
 setInterval(()=>{if(!stop&&mq.matches&&!document.hidden)go(0)},7000)})</script>
 <div class="gtranslate_wrapper"></div>
-<script>window.gtranslateSettings = {"default_language":"es","native_language_names":true,"languages":["es","en"],"detect_browser_language":true,"wrapper_selector":".gtranslate_wrapper","float_switcher_open_direction":"bottom","alt_flags":{"en":"usa","es":"mexico"}}</script>
+<script>window.gtranslateSettings = {"default_language":"es","native_language_names":true,"languages":["es","en"],"detect_browser_language":true,"wrapper_selector":".gtranslate_wrapper","switcher_horizontal_position":"right","switcher_vertical_position":"bottom","float_switcher_open_direction":"top","alt_flags":{"en":"usa","es":"mexico"}}</script>
 <script src="https://cdn.gtranslate.net/widgets/latest/float.js" defer></script>
 </body>
 </html>
