@@ -53,3 +53,4 @@ footer a{color:var(--teal2)}
 .bar .btn{padding:11px 8px;font-size:.85rem}
 @media(min-width:820px){.bar{display:none}body{padding-bottom:0}}
 @media(max-width:819px){.hero .arch{max-width:230px!important;margin:0 auto}.steps li{padding:10px 12px}.steps span{font-size:.85rem}}
+.ctas.solo,.bar.solo{grid-template-columns:1fr}.final .ctas.solo{max-width:380px}
