@@ -1,4 +1,4 @@
-// Cuestionario de 7 preguntas + simulación IA antes/después (landing /simulacion-landing).
+// Cuestionario de 6 preguntas + simulación IA antes/después (landing /simulacion-landing).
 // La instrucción a la IA NO se arma aquí: la función simulacion-landing de Supabase la arma con las respuestas
 // y los % de mejora realistas. ?demo=1 muestra el final sin llamar a la IA (para revisar el diseño).
 (function () {
@@ -46,13 +46,14 @@
   function arr(v) { return Array.isArray(v) ? v : v ? [v] : []; }
   function c() { return CAM[R.camino]; }
 
-  // Pasos: hero, 1 filtro, 2 ¿alguna vez? (+ ¿sabes qué es? si dice no), 3, 4, 5 escala, 6 foto y datos, 7 cuándo, final.
+  // Pasos: hero, 1 filtro, 2 ¿alguna vez?, 3 fotos, 4, 5, 6 escala (+ pop-up de datos), cargando, final.
   function pasos() {
     var p = ['hero', 'filtro'];
-    if (R.camino) { p.push('hecho'); if (R.hecho === 'No') p.push('sabes'); p.push('q3', 'q4', 'escala', 'foto', 'cargando', 'final'); }
+    // Juan (20 dic 18:36): sin "¿sabes qué es?" y las fotos en el paso 3, cuando ya se sabe el camino.
+    if (R.camino) p.push('hecho', 'foto', 'q3', 'q4', 'escala', 'cargando', 'final');
     return p;
   }
-  var NUM = { filtro: 1, hecho: 2, sabes: 2, q3: 3, q4: 4, escala: 5, foto: 7 };
+  var NUM = { filtro: 1, hecho: 2, foto: 3, q3: 4, q4: 5, escala: 6 };
 
   function ir(d) { path = pasos(); i = Math.max(0, Math.min(path.length - 1, i + d)); guardar(); pintar(); scrollTo(0, 0); }
 
@@ -63,8 +64,9 @@
       return '<button type="button" class="opt' + (val.indexOf(v) > -1 ? ' on' : '') + '" data-k="' + k + '" data-v="' + esc(v) + '"' + (multi ? ' data-multi="1"' : '') + '>' + (multi ? '<span class="ck"></span>' : '') + esc(label) + '</button>';
     }).join('') + '</div>';
   }
+  // Juan (20 dic 18:37): la barra avanza mucho al principio y poco al final, para que se queden.
   function cabeza(n) {
-    return '<div class="prog"><button class="back" data-back>‹ Atrás</button><i><b style="width:' + (n / 7 * 100) + '%"></b></i>' + n + ' de 7</div>';
+    return '<div class="prog"><button class="back" data-back>‹ Atrás</button><i><b style="width:' + [0, 30, 52, 68, 80, 90, 96][n] + '%"></b></i>' + n + ' de 6</div>';
   }
   function zonaTexto() { var z = arr(R.zonas); return z.length === 1 ? 'tu ' + z[0].toLowerCase() : 'esas zonas'; }
 
@@ -95,7 +97,7 @@
     } else if (s === 'escala') {
       h = '<h2>' + c().esc + '</h2><p class="hint" style="margin-top:0">Del 1 al 5</p><div class="scale opts">' + [1, 2, 3, 4, 5].map(function (x) { return '<button type="button" class="opt' + (R.escala === x ? ' on' : '') + '" data-k="escala" data-v="' + x + '">' + x + '</button>'; }).join('') + '</div><div class="scale-l"><span>Casi nada</span><span>Muchísimo</span></div>';
     } else if (s === 'foto') {
-      h = '<h2>Sube ' + lados().length + ' fotos y mira tu simulación</h2><p class="hint" style="margin-top:0">' + (R.camino === 'labios' ? 'Fotos de cerca de tus labios, sin labial. ' : '') + 'Con buena luz, sin filtros ni maquillaje fuerte. Tus fotos son privadas: solo las ve el equipo de C&amp;C.</p><div class="fotos' + (lados().length === 2 ? ' dos' : '') + '">' +
+      h = '<h2>Sube ' + lados().length + ' fotos para tu simulación</h2><p class="hint" style="margin-top:0">' + (R.camino === 'labios' ? 'Fotos de cerca de tus labios, sin labial. ' : '') + 'Con buena luz, sin filtros ni maquillaje fuerte. Tus fotos son privadas: solo las ve el equipo de C&amp;C.</p><div class="fotos' + (lados().length === 2 ? ' dos' : '') + '">' +
         lados().map(function (l) {
           var f = fotos[l[0]], er = estado[l[0]] && estado[l[0]].length > 12;
           return '<div class="foto">' + (f ? '<img src="' + f + '" alt="' + l[1] + '">' : icono(l[0])) + '<strong>' + l[1] + '</strong>' +
@@ -103,26 +105,27 @@
             '<label class="subir">' + (f ? 'Cambiar' : 'Subir foto') + '<input type="file" accept="image/*" class="fi" aria-label="Subir foto ' + l[1] + '" data-foto="' + l[0] + '"></label></div>';
         }).join('') + '</div>';
       listo = lados().every(function (l) { return fotos[l[0]]; });
-      if (modal) {
-        var ok = (R.nombre || '').trim().length > 1 && (R.telefono || '').replace(/\D/g, '').length >= 10 && /\S+@\S+\.\S+/.test(R.correo || '') && R.permiso && R.contacto;
-        m = '<div class="modal" data-cerrar><div class="caja" role="dialog" aria-modal="true"><button type="button" class="x" data-cerrar aria-label="Cerrar">×</button>' +
-          '<p class="eyebrow" style="text-align:center">Tu simulación está a un paso</p><h2>Para desbloquear tu resultado, llena tus datos</h2>' +
-          '<input class="in" data-txt="nombre" placeholder="Tu nombre" autocomplete="name" value="' + esc(R.nombre || '') + '">' +
-          '<input class="in" data-txt="telefono" placeholder="Tu teléfono (WhatsApp)" inputmode="tel" autocomplete="tel" value="' + esc(R.telefono || '') + '">' +
-          '<input class="in" data-txt="correo" placeholder="Tu correo" type="email" autocomplete="email" value="' + esc(R.correo || '') + '">' +
-          '<label class="perm"><input type="checkbox" data-chk="permiso"' + (R.permiso ? ' checked' : '') + '><span>Acepto que C&amp;C use mis fotos solo para esta simulación y me contacte sobre mi valoración. <a href="/#/politica-privacidad" target="_blank">Privacidad</a></span></label>' +
-          '<button class="btn wa go" data-iniciar' + (ok ? '' : ' disabled') + '>Iniciar mi simulación</button></div></div>';
-      }
     } else if (s === 'cargando') {
       h = '<div class="cargando"><img class="ojo" src="/img/simbolo-teal.webp" alt=""><p class="eyebrow">Creando tu simulación con IA</p><h2>Estamos preparando tu antes y después…</h2><p class="hint">Toma menos de un minuto. No cierres esta página.</p></div>';
     } else if (s === 'final') {
       h = final();
     }
+    if (modal && s === 'escala') {
+      var ok = (R.nombre || '').trim().length > 1 && (R.telefono || '').replace(/\D/g, '').length >= 10 && /\S+@\S+\.\S+/.test(R.correo || '') && R.permiso && R.contacto;
+      m = '<div class="modal" data-cerrar><div class="caja" role="dialog" aria-modal="true"><button type="button" class="x" data-cerrar aria-label="Cerrar">×</button>' +
+        '<p class="eyebrow" style="text-align:center">Tu simulación está a un paso</p><h2>Para desbloquear tu resultado, llena tus datos</h2>' +
+        '<input class="in" data-txt="nombre" placeholder="Tu nombre" autocomplete="name" value="' + esc(R.nombre || '') + '">' +
+        '<input class="in" data-txt="telefono" placeholder="Tu teléfono (WhatsApp)" inputmode="tel" autocomplete="tel" value="' + esc(R.telefono || '') + '">' +
+        '<input class="in" data-txt="correo" placeholder="Tu correo" type="email" autocomplete="email" value="' + esc(R.correo || '') + '">' +
+        '<label class="perm"><input type="checkbox" data-chk="permiso"' + (R.permiso ? ' checked' : '') + '><span>Acepto que C&amp;C use mis fotos solo para esta simulación y me contacte sobre mi valoración. <a href="/#/politica-privacidad" target="_blank">Privacidad</a></span></label>' +
+        '<button class="btn wa go" data-iniciar' + (ok ? '' : ' disabled') + '>Iniciar mi simulación</button></div></div>';
+    }
     if (n) h = cabeza(n) + '<div class="q">' + h + '</div>';
     if (n && s !== 'filtro' && s !== 'hecho' && s !== 'sabes') {
-      var sig = s === 'foto' ? 'Simular mi resultado' : 'Siguiente';
+      var sig = s === 'escala' ? 'Ver mi simulación' : 'Siguiente';
       var dis = s === 'escala' ? !R.escala : !listo;
       h += '<button class="btn wa go" data-next' + (dis ? ' disabled' : '') + '>' + sig + '</button>';
+      if (s === 'foto') h += '<p class="note" style="text-align:center">Falta poco para ver tu resultado</p>';
     }
     return h + m;
   }
@@ -259,7 +262,7 @@
 
   // Si Android recarga la página al volver del selector de fotos, se retoma donde iba.
   function guardar() { try { sessionStorage.setItem('cnc_quiz', JSON.stringify({ R: R, i: i, fotos: fotos })); } catch (e) {} }
-  try { var g = JSON.parse(sessionStorage.getItem('cnc_quiz') || 'null'); if (g && g.R && !DEMO) { R = g.R; fotos = g.fotos || {}; path = pasos(); i = Math.min(g.i, Math.max(0, path.indexOf('foto'))); } } catch (e) {}
+  try { var g = JSON.parse(sessionStorage.getItem('cnc_quiz') || 'null'); if (g && g.R && !DEMO) { R = g.R; fotos = g.fotos || {}; path = pasos(); i = Math.min(g.i, Math.max(0, path.indexOf('escala'))); } } catch (e) {}
 
   function simular() {
     if (enviado) return; enviado = true;
@@ -282,7 +285,7 @@
     if (t.hasAttribute('data-iniciar')) { modal = false; simular(); return ir(1); }
     if (t.hasAttribute('data-back')) return ir(-1);
     if (t.hasAttribute('data-vista')) { vista = t.getAttribute('data-vista'); return pintar(); }
-    if (t.hasAttribute('data-next')) { if (path[i] === 'foto') { modal = true; return pintar(); } return ir(1); }
+    if (t.hasAttribute('data-next')) { if (path[i] === 'escala') { modal = true; return pintar(); } return ir(1); }
     var k = t.getAttribute('data-k'); if (!k) return;
     var v = k === 'escala' ? +t.getAttribute('data-v') : t.getAttribute('data-v');
     if (t.hasAttribute('data-multi')) { var a = arr(R[k]).slice(), j = a.indexOf(v); if (j > -1) a.splice(j, 1); else a.push(v); R[k] = a; return pintar(); }
@@ -295,9 +298,9 @@
   el.addEventListener('input', function (e) {
     var k = e.target.getAttribute('data-txt'); if (!k) return;
     R[k] = e.target.value; guardar();
-    var sel = path[i] === 'foto' ? '[data-iniciar]' : '[data-next]', go = el.querySelector(sel), s = path[i];
+    var sel = modal ? '[data-iniciar]' : '[data-next]', go = el.querySelector(sel), s = path[i];
     // Solo actualiza el botón: re-pintar mueve el cursor (en type=email no se puede restaurar).
-    if (go && (s === 'q4' || s === 'foto')) { var t = document.createElement('div'); t.innerHTML = vista_html(); go.disabled = t.querySelector(sel).disabled; }
+    if (go && (s === 'q4' || modal)) { var t = document.createElement('div'); t.innerHTML = vista_html(); go.disabled = t.querySelector(sel).disabled; }
   });
   // Con el teclado abierto, deja visible el campo y el botón de iniciar.
   el.addEventListener('focusin', function (e) { if (e.target.closest && e.target.closest('.modal')) setTimeout(function () { e.target.scrollIntoView({ block: 'center' }); }, 300); });
