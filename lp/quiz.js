@@ -8,6 +8,7 @@
   var V = (window.LP && window.LP.variant) || 'A', q = new URLSearchParams(location.search), DEMO = q.get('demo') === '1';
   var el = document.getElementById('quiz');
   var R = {}, path = [], i = 0, fotos = {}, sim = null, simErr = null, enviado = false, vista = 'frente';
+  var estado = {};
   var LADOS = [['frente', 'De frente'], ['izquierdo', 'Lado izquierdo'], ['derecho', 'Lado derecho']];
 
   var FILTRO = {
@@ -46,7 +47,7 @@
   }
   var NUM = { filtro: 1, hecho: 2, sabes: 2, q3: 3, q4: 4, escala: 5, foto: 6, cuando: 7 };
 
-  function ir(d) { path = pasos(); i = Math.max(0, Math.min(path.length - 1, i + d)); pintar(); scrollTo(0, 0); }
+  function ir(d) { path = pasos(); i = Math.max(0, Math.min(path.length - 1, i + d)); guardar(); pintar(); scrollTo(0, 0); }
 
   function opciones(k, o, multi) {
     var val = arr(R[k]);
@@ -87,7 +88,7 @@
       h = '<h2>' + c().esc + '</h2><p class="hint" style="margin-top:0">Del 1 al 5</p><div class="scale opts">' + [1, 2, 3, 4, 5].map(function (x) { return '<button type="button" class="opt' + (R.escala === x ? ' on' : '') + '" data-k="escala" data-v="' + x + '">' + x + '</button>'; }).join('') + '</div><div class="scale-l"><span>Casi nada</span><span>Muchísimo</span></div>';
     } else if (s === 'foto') {
       h = '<h2>Sube 3 fotos y mira tu simulación</h2><p class="hint" style="margin-top:0">Con buena luz, sin filtros ni maquillaje fuerte. Tus fotos son privadas: solo las ve el equipo de C&amp;C.</p><div class="fotos">' +
-        LADOS.map(function (l) { var f = fotos[l[0]]; return '<label class="foto">' + (f ? '<img src="' + f + '" alt="' + l[1] + '">' : '<span class="sil ' + l[0] + '"></span>') + '<strong>' + l[1] + '</strong><small>' + (f ? 'Cambiar' : 'Subir archivo') + '</small><input type="file" accept="image/*" class="fi" aria-label="Subir foto" data-foto="' + l[0] + '"></label>'; }).join('') + '</div>' +
+        LADOS.map(function (l) { var f = fotos[l[0]]; return '<label class="foto">' + (f ? '<img src="' + f + '" alt="' + l[1] + '">' : '<span class="sil ' + l[0] + '"></span>') + '<strong>' + l[1] + '</strong><small' + (estado[l[0]] && estado[l[0]].length > 12 ? ' class="err"' : '') + '>' + esc(estado[l[0]] || (f ? 'Cambiar' : 'Toca para elegir')) + '</small><input type="file" accept="image/*" class="fi" aria-label="Subir foto" data-foto="' + l[0] + '"></label>'; }).join('') + '</div>' +
         '<input class="in" data-txt="nombre" placeholder="Tu nombre" autocomplete="name" value="' + esc(R.nombre || '') + '">' +
         '<input class="in" data-txt="telefono" placeholder="Tu teléfono (WhatsApp)" inputmode="tel" autocomplete="tel" value="' + esc(R.telefono || '') + '">' +
         '<input class="in" data-txt="correo" placeholder="Tu correo" type="email" autocomplete="email" value="' + esc(R.correo || '') + '">' +
@@ -172,21 +173,33 @@
     r.addEventListener('input', set); addEventListener('resize', set); b.querySelector('img').onload = set; set();
   }
 
-  // Reduce la foto a máx. 1024 px en JPEG antes de subirla (más rápido y barato).
+  // Reduce la foto a máx. 1024 px en JPEG. Prueba createImageBitmap (lee más formatos en Android) y si no, <img>.
+  // El estado queda escrito en la tarjeta: en el celular no se ven errores de consola.
   function leerFoto(file, lado) {
-    var img = new Image(), u = URL.createObjectURL(file);
-    img.onload = function () {
-      var k = Math.min(1, 1024 / Math.max(img.width, img.height)), cv = document.createElement('canvas');
-      cv.width = Math.round(img.width * k); cv.height = Math.round(img.height * k);
-      cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
-      fotos[lado] = cv.toDataURL('image/jpeg', 0.85); URL.revokeObjectURL(u); pintar();
-    };
-    img.onerror = function () { alert('No pudimos leer esa foto. Prueba con otra en JPG o PNG.'); };
-    img.src = u;
+    estado[lado] = 'Cargando…'; pintar();
+    function dibujar(src, w, h) {
+      var k = Math.min(1, 1024 / Math.max(w, h)), cv = document.createElement('canvas');
+      cv.width = Math.round(w * k); cv.height = Math.round(h * k);
+      cv.getContext('2d').drawImage(src, 0, 0, cv.width, cv.height);
+      fotos[lado] = cv.toDataURL('image/jpeg', 0.85); delete estado[lado]; guardar(); pintar();
+    }
+    function fallo() { estado[lado] = 'No pudimos leer esta foto. Prueba con otra (JPG o PNG) o una captura de pantalla.'; pintar(); }
+    function conImg() {
+      var img = new Image(), u = URL.createObjectURL(file);
+      img.onload = function () { try { dibujar(img, img.naturalWidth, img.naturalHeight); } catch (e) { fallo(); } URL.revokeObjectURL(u); };
+      img.onerror = fallo; img.src = u;
+    }
+    if (window.createImageBitmap) createImageBitmap(file).then(function (bm) { try { dibujar(bm, bm.width, bm.height); } catch (e) { conImg(); } }, conImg);
+    else conImg();
   }
+
+  // Si Android recarga la página al volver del selector de fotos, se retoma donde iba.
+  function guardar() { try { sessionStorage.setItem('cnc_quiz', JSON.stringify({ R: R, i: i, fotos: fotos })); } catch (e) {} }
+  try { var g = JSON.parse(sessionStorage.getItem('cnc_quiz') || 'null'); if (g && g.R && !DEMO) { R = g.R; fotos = g.fotos || {}; path = pasos(); i = Math.min(g.i, Math.max(0, path.indexOf('foto'))); } } catch (e) {}
 
   function simular() {
     if (enviado) return; enviado = true;
+    try { sessionStorage.removeItem('cnc_quiz'); } catch (e) {}
     if (window.LPsend) window.LPsend('lead', 'formulario');
     if (DEMO) { setTimeout(function () { sim = fotos; if (path[i] === 'cuando') pintar(); }, 1500); return; }
     var datos = {}; Object.keys(R).forEach(function (k) { if (['nombre', 'telefono', 'correo'].indexOf(k) < 0) datos[k] = R[k]; });
@@ -214,7 +227,7 @@
   });
   el.addEventListener('input', function (e) {
     var k = e.target.getAttribute('data-txt'); if (!k) return;
-    R[k] = e.target.value;
+    R[k] = e.target.value; guardar();
     var go = el.querySelector('[data-next]'), s = path[i];
     if (go && (s === 'q4' || s === 'foto')) { var pos = e.target.selectionStart; pintar(); var n = el.querySelector('[data-txt="' + k + '"]'); n.focus(); try { n.setSelectionRange(pos, pos); } catch (x) {} }
   });
