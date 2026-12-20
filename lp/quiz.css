@@ -55,3 +55,13 @@ textarea:focus,.in:focus{outline:none;border-color:var(--teal)}
 .fotos .foto img.guia{object-fit:contain;background:#fff;border-radius:10px}
 .subir{display:block;width:100%;border-radius:999px;background:var(--teal);color:#fff;font:500 .74rem Poppins,sans-serif;padding:9px 2px;white-space:nowrap;text-align:center;cursor:pointer;position:relative}
 .fi{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+
+.modal{position:fixed;inset:0;background:rgba(20,40,41,.55);display:flex;align-items:flex-end;justify-content:center;z-index:60}
+.modal .caja{position:relative;background:#fff;width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:22px 18px 18px}
+@media(min-width:600px){.modal{align-items:center}.modal .caja{border-radius:22px}}
+.modal .x{position:absolute;top:8px;right:12px;background:none;border:0;font-size:1.6rem;color:var(--mut);cursor:pointer}
+.modal h2{font-size:1.3rem;margin-bottom:12px;text-align:center}
+.cargando{text-align:center;padding:40px 0}
+.cargando h2{margin-bottom:14px}.cargando .hint{margin:0}
+.ojo{width:84px;margin:0 auto 18px;animation:lat 1.4s ease-in-out infinite}
+@keyframes lat{0%,100%{transform:scale(1);opacity:.75}50%{transform:scale(1.12);opacity:1}}

@@ -4,10 +4,10 @@
 (function () {
   var FN = 'https://giuprrtfmblfcxlxpibk.supabase.co/functions/v1/simulacion-landing';
   var KEY = 'sb_publishable_A8dUD2tNOsEra2ZndFeXGg_MIuH6siK';
-  var WA = '15615178169';
+  var WA = '15616152777';
   var V = (window.LP && window.LP.variant) || 'A', q = new URLSearchParams(location.search), DEMO = q.get('demo') === '1';
   var el = document.getElementById('quiz');
-  var R = {}, path = [], i = 0, fotos = {}, sim = null, simErr = null, enviado = false, vista = 'frente';
+  var R = {}, path = [], i = 0, fotos = {}, sim = null, simErr = null, enviado = false, vista = 'frente', modal = false;
   var estado = {};
   // Ilustración de línea (rostro de mujer) como guía de cada foto.
   var ICONO = {};
@@ -45,10 +45,10 @@
   // Pasos: hero, 1 filtro, 2 ¿alguna vez? (+ ¿sabes qué es? si dice no), 3, 4, 5 escala, 6 foto y datos, 7 cuándo, final.
   function pasos() {
     var p = ['hero', 'filtro'];
-    if (R.camino) { p.push('hecho'); if (R.hecho === 'No') p.push('sabes'); p.push('q3', 'q4', 'escala', 'foto', 'cuando', 'final'); }
+    if (R.camino) { p.push('hecho'); if (R.hecho === 'No') p.push('sabes'); p.push('q3', 'q4', 'escala', 'foto', 'cargando', 'final'); }
     return p;
   }
-  var NUM = { filtro: 1, hecho: 2, sabes: 2, q3: 3, q4: 4, escala: 5, foto: 6, cuando: 7 };
+  var NUM = { filtro: 1, hecho: 2, sabes: 2, q3: 3, q4: 4, escala: 5, foto: 7 };
 
   function ir(d) { path = pasos(); i = Math.max(0, Math.min(path.length - 1, i + d)); guardar(); pintar(); scrollTo(0, 0); }
 
@@ -67,7 +67,7 @@
   function pintar() { el.innerHTML = vista_html(); if (path[i] === 'final') slider(); }
   function vista_html() {
     path = pasos();
-    var s = path[i], h = '', n = NUM[s], listo = true;
+    var s = path[i], h = '', n = NUM[s], listo = true, m = '';
     if (s === 'hero') {
       h = '<div class="hero-q"><span class="badge">Simulación con IA, gratis</span><h1>Responde 7 preguntas y mira cómo se vería tu cambio</h1><p class="sub">Toma menos de 2 minutos. Al final subes 3 fotos y la IA te muestra una simulación realista.</p><div class="arch" style="max-width:230px;margin:0 auto 18px"><img src="/img/fam-rostro.webp" alt=""></div><button class="btn wa go" data-next>Empezar</button><p class="note">Valoración $20, abonable a tu tratamiento</p></div>';
     } else if (s === 'filtro') {
@@ -97,26 +97,31 @@
           return '<div class="foto">' + (f ? '<img src="' + f + '" alt="' + l[1] + '">' : ICONO[l[0]]) + '<strong>' + l[1] + '</strong>' +
             (estado[l[0]] ? '<small' + (er ? ' class="err"' : '') + '>' + esc(estado[l[0]]) + '</small>' : f ? '<small>✓ Lista</small>' : '') +
             '<label class="subir">' + (f ? 'Cambiar' : 'Subir foto') + '<input type="file" accept="image/*" class="fi" aria-label="Subir foto ' + l[1] + '" data-foto="' + l[0] + '"></label></div>';
-        }).join('') + '</div>' +
-        '<input class="in" data-txt="nombre" placeholder="Tu nombre" autocomplete="name" value="' + esc(R.nombre || '') + '">' +
-        '<input class="in" data-txt="telefono" placeholder="Tu teléfono (WhatsApp)" inputmode="tel" autocomplete="tel" value="' + esc(R.telefono || '') + '">' +
-        '<input class="in" data-txt="correo" placeholder="Tu correo" type="email" autocomplete="email" value="' + esc(R.correo || '') + '">' +
-        '<label class="perm"><input type="checkbox" data-chk="permiso"' + (R.permiso ? ' checked' : '') + '> Autorizo a C&amp;C a usar mis fotos solo para hacer esta simulación y revisarla en mi valoración. No se publica. <a href="/#/politica-privacidad" target="_blank">Política de privacidad</a></label>' +
-        '<label class="perm"><input type="checkbox" data-chk="contacto"' + (R.contacto ? ' checked' : '') + '> Acepto que C&amp;C me escriba por WhatsApp, mensaje o correo sobre mi valoración.</label>';
-      listo = !!(fotos.frente && fotos.izquierdo && fotos.derecho && (R.nombre || '').trim().length > 1 && (R.telefono || '').replace(/\D/g, '').length >= 10 && /\S+@\S+\.\S+/.test(R.correo || '') && R.permiso && R.contacto);
-    } else if (s === 'cuando') {
-      h = '<p class="eyebrow" style="text-align:center">' + (sim || simErr ? '¡Tu simulación está lista!' : 'Estamos preparando tu simulación…') + '</p>' + (sim || simErr ? '' : '<div class="spin"></div>') +
-        '<h2>Mientras tanto, ¿cuándo te gustaría empezar?</h2>' + opciones('cuando', ['Lo antes posible', 'Este mes', 'En 1 a 3 meses', 'Solo estoy explorando']);
+        }).join('') + '</div>';
+      listo = !!(fotos.frente && fotos.izquierdo && fotos.derecho);
+      if (modal) {
+        var ok = (R.nombre || '').trim().length > 1 && (R.telefono || '').replace(/\D/g, '').length >= 10 && /\S+@\S+\.\S+/.test(R.correo || '') && R.permiso && R.contacto;
+        m = '<div class="modal" data-cerrar><div class="caja" role="dialog" aria-modal="true"><button type="button" class="x" data-cerrar aria-label="Cerrar">×</button>' +
+          '<p class="eyebrow" style="text-align:center">Tu simulación está a un paso</p><h2>Para desbloquear tu resultado, llena tus datos</h2>' +
+          '<input class="in" data-txt="nombre" placeholder="Tu nombre" autocomplete="name" value="' + esc(R.nombre || '') + '">' +
+          '<input class="in" data-txt="telefono" placeholder="Tu teléfono (WhatsApp)" inputmode="tel" autocomplete="tel" value="' + esc(R.telefono || '') + '">' +
+          '<input class="in" data-txt="correo" placeholder="Tu correo" type="email" autocomplete="email" value="' + esc(R.correo || '') + '">' +
+          '<label class="perm"><input type="checkbox" data-chk="permiso"' + (R.permiso ? ' checked' : '') + '> Autorizo a C&amp;C a usar mis fotos solo para hacer esta simulación y revisarla en mi valoración. No se publica. <a href="/#/politica-privacidad" target="_blank">Política de privacidad</a></label>' +
+          '<label class="perm"><input type="checkbox" data-chk="contacto"' + (R.contacto ? ' checked' : '') + '> Acepto que C&amp;C me escriba por WhatsApp, mensaje o correo sobre mi valoración.</label>' +
+          '<button class="btn wa go" data-iniciar' + (ok ? '' : ' disabled') + '>Iniciar mi simulación</button></div></div>';
+      }
+    } else if (s === 'cargando') {
+      h = '<div class="cargando"><img class="ojo" src="/img/simbolo-teal.webp" alt=""><p class="eyebrow">Creando tu simulación con IA</p><h2>Estamos preparando tu antes y después…</h2><p class="hint">Toma menos de un minuto. No cierres esta página.</p></div>';
     } else if (s === 'final') {
       h = final();
     }
     if (n) h = cabeza(n) + '<div class="q">' + h + '</div>';
     if (n && s !== 'filtro' && s !== 'hecho' && s !== 'sabes') {
-      var sig = s === 'foto' ? 'Ver mi simulación' : s === 'cuando' ? ((sim || simErr) ? 'Ver mi resultado' : 'Esperando tu simulación…') : 'Siguiente';
-      var dis = s === 'cuando' ? !(R.cuando && (sim || simErr)) : s === 'escala' ? !R.escala : !listo;
+      var sig = s === 'foto' ? 'Simular mi resultado' : 'Siguiente';
+      var dis = s === 'escala' ? !R.escala : !listo;
       h += '<button class="btn wa go" data-next' + (dis ? ' disabled' : '') + '>' + sig + '</button>';
     }
-    return h;
+    return h + m;
   }
 
   function sugeridos() {
@@ -169,9 +174,9 @@
       : '<div class="aviso" style="background:var(--teals);color:#1f3d3e">' + esc(simErr || 'No pudimos hacer la simulación ahora.') + ' Andrea te la muestra en tu valoración.</div>';
     return '<div class="q"><p class="eyebrow" style="text-align:center">' + esc((R.nombre || '').trim().split(' ')[0]) + ', así se vería tu cambio</p>' + img +
       '<div class="aviso"><strong>Simulación con IA, no es un resultado real.</strong> Tu resultado depende de tu piel, tu cuerpo y lo que se defina en tu valoración.</div>' +
-      '<h2 style="margin-top:18px">Tratamientos sugeridos</h2><ul class="trat">' + t.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
+      '<h2 style="margin-top:18px">Tratamiento recomendado</h2><ul class="trat">' + t.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
       '<p class="hint" style="margin:0 0 14px">Sujeto a valoración: Andrea confirma si eres buena candidata antes de hacer nada.</p>' +
-      '<a class="btn wa" data-lead="whatsapp" href="' + wa + '" target="_blank" rel="noopener">Agenda tu valoración por $20, abonables a tu tratamiento</a></div>';
+      '<a class="btn wa" data-lead="whatsapp" href="' + wa + '" target="_blank" rel="noopener">Agenda ahora mismo tu cita</a><p class="note" style="text-align:center">Valoración $20, abonables a tu tratamiento</p></div>';
   }
 
   function slider() {
@@ -209,40 +214,43 @@
     if (enviado) return; enviado = true;
     try { sessionStorage.removeItem('cnc_quiz'); } catch (e) {}
     if (window.LPsend) window.LPsend('lead', 'formulario');
-    if (DEMO) { setTimeout(function () { sim = fotos; if (path[i] === 'cuando') pintar(); }, 1500); return; }
+    if (DEMO) { setTimeout(function () { sim = fotos; listoSim(); }, 2500); return; }
     var datos = {}; Object.keys(R).forEach(function (k) { if (['nombre', 'telefono', 'correo'].indexOf(k) < 0) datos[k] = R[k]; });
     fetch(FN, { method: 'POST', headers: { apikey: KEY, Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json' },
       body: JSON.stringify({ nombre: R.nombre.trim(), telefono: R.telefono.trim(), correo: R.correo.trim(), variante: V, respuestas: datos, fotos: fotos, visitante: (function () { try { return localStorage.getItem('cnc_visitor_id'); } catch (e) { return null; } })() }) })
       .then(function (r) { return r.json(); })
       .then(function (j) { if (j.ok && j.imagenes && j.imagenes.frente) sim = j.imagenes; else simErr = j.error || null; if (!simErr && !sim) simErr = 'No pudimos hacer la simulación ahora.'; })
       .catch(function () { simErr = 'No pudimos hacer la simulación ahora.'; })
-      .then(function () { if (path[i] === 'cuando') pintar(); });
+      .then(listoSim);
   }
+  function listoSim() { if (path[i] === 'cargando') ir(1); }
 
   el.addEventListener('click', function (e) {
+    if (e.target.hasAttribute('data-cerrar')) { modal = false; return pintar(); }
     var t = e.target.closest('button'); if (!t) return;
+    if (t.hasAttribute('data-iniciar')) { modal = false; simular(); return ir(1); }
     if (t.hasAttribute('data-back')) return ir(-1);
     if (t.hasAttribute('data-vista')) { vista = t.getAttribute('data-vista'); return pintar(); }
-    if (t.hasAttribute('data-next')) { if (path[i] === 'foto') simular(); return ir(1); }
+    if (t.hasAttribute('data-next')) { if (path[i] === 'foto') { modal = true; return pintar(); } return ir(1); }
     var k = t.getAttribute('data-k'); if (!k) return;
     var v = k === 'escala' ? +t.getAttribute('data-v') : t.getAttribute('data-v');
     if (t.hasAttribute('data-multi')) { var a = arr(R[k]).slice(), j = a.indexOf(v); if (j > -1) a.splice(j, 1); else a.push(v); R[k] = a; return pintar(); }
     if (k === 'camino' && R.camino !== v) R = { camino: v, nombre: R.nombre, telefono: R.telefono, correo: R.correo };
     R[k] = v;
     if (k === 'hecho' && v === 'Sí') delete R.sabes;
-    if (k === 'cuando' || k === 'escala' || path[i] === 'q4') return pintar(); // q4 puede tener 2 grupos: espera a "Siguiente"
+    if (k === 'escala' || path[i] === 'q4') return pintar(); // q4 puede tener 2 grupos: espera a "Siguiente"
     ir(1);
   });
   el.addEventListener('input', function (e) {
     var k = e.target.getAttribute('data-txt'); if (!k) return;
     R[k] = e.target.value; guardar();
-    var go = el.querySelector('[data-next]'), s = path[i];
+    var sel = path[i] === 'foto' ? '[data-iniciar]' : '[data-next]', go = el.querySelector(sel), s = path[i];
     // Solo actualiza el botón: re-pintar mueve el cursor (en type=email no se puede restaurar).
-    if (go && (s === 'q4' || s === 'foto')) { var t = document.createElement('div'); t.innerHTML = vista_html(); go.disabled = t.querySelector('[data-next]').disabled; }
+    if (go && (s === 'q4' || s === 'foto')) { var t = document.createElement('div'); t.innerHTML = vista_html(); go.disabled = t.querySelector(sel).disabled; }
   });
   el.addEventListener('change', function (e) {
     if (e.target.hasAttribute('data-foto') && e.target.files[0]) return leerFoto(e.target.files[0], e.target.getAttribute('data-foto'));
-    var k = e.target.getAttribute('data-chk'); if (k) { R[k] = e.target.checked; pintar(); }
+    var k = e.target.getAttribute('data-chk'); if (k) { R[k] = e.target.checked; var t = document.createElement('div'); t.innerHTML = vista_html(); var b = el.querySelector('[data-iniciar]'); if (b) b.disabled = t.querySelector('[data-iniciar]').disabled; }
   });
   pintar();
 })();
