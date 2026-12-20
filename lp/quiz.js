@@ -88,7 +88,13 @@
       h = '<h2>' + c().esc + '</h2><p class="hint" style="margin-top:0">Del 1 al 5</p><div class="scale opts">' + [1, 2, 3, 4, 5].map(function (x) { return '<button type="button" class="opt' + (R.escala === x ? ' on' : '') + '" data-k="escala" data-v="' + x + '">' + x + '</button>'; }).join('') + '</div><div class="scale-l"><span>Casi nada</span><span>Muchísimo</span></div>';
     } else if (s === 'foto') {
       h = '<h2>Sube 3 fotos y mira tu simulación</h2><p class="hint" style="margin-top:0">Con buena luz, sin filtros ni maquillaje fuerte. Tus fotos son privadas: solo las ve el equipo de C&amp;C.</p><div class="fotos">' +
-        LADOS.map(function (l) { var f = fotos[l[0]]; return '<label class="foto">' + (f ? '<img src="' + f + '" alt="' + l[1] + '">' : '<span class="sil ' + l[0] + '"></span>') + '<strong>' + l[1] + '</strong><small' + (estado[l[0]] && estado[l[0]].length > 12 ? ' class="err"' : '') + '>' + esc(estado[l[0]] || (f ? 'Cambiar' : 'Toca para elegir')) + '</small><input type="file" accept="image/*" class="fi" aria-label="Subir foto" data-foto="' + l[0] + '"></label>'; }).join('') + '</div>' +
+        LADOS.map(function (l) {
+          var f = fotos[l[0]], er = estado[l[0]] && estado[l[0]].length > 12;
+          // Input nativo y visible, sin label ni trucos: es lo que abre la galería en cualquier celular.
+          return '<div class="foto"><img src="' + (f || '/img/guia-' + l[0] + '.webp') + '" alt="' + l[1] + '"' + (f ? '' : ' class="guia"') + '><strong>' + l[1] + '</strong>' +
+            (estado[l[0]] ? '<small' + (er ? ' class="err"' : '') + '>' + esc(estado[l[0]]) + '</small>' : f ? '<small>✓ Lista</small>' : '') +
+            '<input type="file" accept="image/*" class="fi" aria-label="Subir foto ' + l[1] + '" data-foto="' + l[0] + '"></div>';
+        }).join('') + '</div>' +
         '<input class="in" data-txt="nombre" placeholder="Tu nombre" autocomplete="name" value="' + esc(R.nombre || '') + '">' +
         '<input class="in" data-txt="telefono" placeholder="Tu teléfono (WhatsApp)" inputmode="tel" autocomplete="tel" value="' + esc(R.telefono || '') + '">' +
         '<input class="in" data-txt="correo" placeholder="Tu correo" type="email" autocomplete="email" value="' + esc(R.correo || '') + '">' +
