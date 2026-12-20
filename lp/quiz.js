@@ -195,9 +195,10 @@
   function leerFoto(file, lado) {
     estado[lado] = 'Cargando…'; pintar();
     function dibujar(src, w, h) {
-      var k = Math.min(1, 1024 / Math.max(w, h)), cv = document.createElement('canvas');
-      cv.width = Math.round(w * k); cv.height = Math.round(h * k);
-      cv.getContext('2d').drawImage(src, 0, 0, cv.width, cv.height);
+      // Recorte centrado a 3:4 (768x1024): la IA devuelve el mismo formato y el antes/después coincide.
+      var cw = Math.min(w, h * 3 / 4), ch = cw * 4 / 3, cv = document.createElement('canvas');
+      cv.width = 768; cv.height = 1024;
+      cv.getContext('2d').drawImage(src, (w - cw) / 2, (h - ch) / 2, cw, ch, 0, 0, 768, 1024);
       fotos[lado] = cv.toDataURL('image/jpeg', 0.85); delete estado[lado]; guardar(); pintar();
     }
     function fallo(e) { estado[lado] = 'No pudimos leer esta foto. Prueba con otra (JPG o PNG) o una captura de pantalla.'; pintar(); }

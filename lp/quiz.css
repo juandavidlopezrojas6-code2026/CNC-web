@@ -31,10 +31,10 @@ textarea:focus,.in:focus{outline:none;border-color:var(--teal)}
 .hero-q{text-align:center;padding:18px 0}
 .hero-q h1{margin-bottom:12px}
 .hero-q .badge{display:inline-block;background:var(--rosas);color:#8a5a59;border-radius:999px;padding:6px 14px;font-size:.82rem;font-weight:500;margin-bottom:12px}
-.ba{position:relative;border-radius:18px;overflow:hidden;background:#eee;user-select:none;touch-action:none}
-.ba img{display:block;width:100%}
+.ba{position:relative;aspect-ratio:3/4;border-radius:18px;overflow:hidden;background:#eee;user-select:none;touch-action:none}
+.ba img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;display:block}
 .ba .top{position:absolute;inset:0;overflow:hidden}
-.ba .top img{position:absolute;inset:0;height:100%;object-fit:cover}
+.ba .top img{max-width:none}
 .ba .line{position:absolute;top:0;bottom:0;width:3px;background:#fff;box-shadow:0 0 6px rgba(0,0,0,.3);transform:translateX(-50%)}
 .ba .tag{position:absolute;top:10px;background:rgba(0,0,0,.55);color:#fff;font-size:.72rem;border-radius:999px;padding:4px 10px}
 .ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
