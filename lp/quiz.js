@@ -140,14 +140,18 @@
     return t;
   }
 
+  // Qué busca la persona, para el botón y el WhatsApp: así el equipo sabe a qué viene.
+  function objetivo() {
+    if (R.camino === 'piel') return R.tipo === 'Manchas' ? 'aclarar mis manchas' : R.tipo === 'Cicatrices de acné' ? 'suavizar mis cicatrices de acné' : 'manchas y cicatrices';
+    return { labios: 'relleno de labios', armonizacion: 'armonización facial', rejuvenecimiento: 'suavizar mis líneas de expresión' }[R.camino] || 'mi valoración';
+  }
   function resumen() {
-    var p = ['Hice la simulación con IA en la web.', 'Soy ' + (R.nombre || '').trim() + '.', 'Me interesa: ' + c().n + '.'];
+    var p = ['Quiero agendar una valoración para ' + objetivo() + '.', 'Soy ' + (R.nombre || '').trim() + ' e hice la simulación con IA en la web.'];
     if (R.tipo) p.push('Quiero mejorar: ' + R.tipo + '.');
     if (R.zonas) p.push('Zonas: ' + arr(R.zonas).join(', ') + '.');
     if (R.meta) p.push('Busco: ' + arr(R.meta).join(', ') + '.');
     if (R.cambio) p.push('Me gustaría: ' + R.cambio.trim() + '.');
     if (R.como) p.push('Son: ' + R.como + (R.tiempo ? ', desde hace ' + R.tiempo.toLowerCase() : '') + '.');
-    p.push('Quiero agendar mi valoración de $20.');
     return 'Hola C&C 🤍 ' + p.join(' ');
   }
 
@@ -176,7 +180,7 @@
       '<div class="aviso"><strong>Simulación con IA, no es un resultado real.</strong> Tu resultado depende de tu piel, tu cuerpo y lo que se defina en tu valoración.</div>' +
       '<h2 style="margin-top:18px">Tratamiento recomendado</h2><ul class="trat">' + t.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
       '<p class="hint" style="margin:0 0 14px">Sujeto a valoración: Andrea confirma si eres buena candidata antes de hacer nada.</p>' +
-      '<a class="btn wa" data-lead="whatsapp" href="' + wa + '" target="_blank" rel="noopener">Agenda ahora mismo tu cita</a><p class="note" style="text-align:center">Valoración $20, abonables a tu tratamiento</p></div>';
+      '<a class="btn wa" data-lead="whatsapp" href="' + wa + '" target="_blank" rel="noopener">Agenda ahora tu valoración para ' + esc(objetivo()) + '</a><p class="note" style="text-align:center">Valoración $20, abonables a tu tratamiento</p></div>';
   }
 
   function slider() {
