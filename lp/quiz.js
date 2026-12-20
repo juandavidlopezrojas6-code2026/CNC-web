@@ -195,13 +195,56 @@
 
   // Reduce la foto a máx. 1024 px en JPEG. Prueba createImageBitmap (lee más formatos en Android) y si no, <img>.
   // El estado queda escrito en la tarjeta: en el celular no se ven errores de consola.
+  // Busca la boca en la foto (detector de rostros de Google, se carga solo en el camino de labios).
+  var MP = 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@1.5.0', detector;
+  function boca(src) {
+    if (!detector) detector = new Function('u', 'return import(u)')(MP + '/vision_bundle.mjs').then(function (v) {
+      return v.FilesetResolver.forVisionTasks(MP + '/wasm').then(function (fs) {
+        return v.FaceDetector.createFromOptions(fs, { baseOptions: { modelAssetPath: 'https://storage.googleapis.com/mediapipe-models/face_detector/blaze_face_short_range/float16/1/blaze_face_short_range.tflite' }, runningMode: 'IMAGE' });
+      });
+    });
+    var w = src.width || src.naturalWidth, h = src.height || src.naturalHeight;
+    return Promise.race([detector.then(function (d) {
+      var r = d.detect(src).detections[0], k = r && r.keypoints && r.keypoints[3];
+      // ancho del recorte = 80% del ancho de la cara: labios grandes y algo de mentón y nariz
+      return k ? { x: k.x * w, y: k.y * h, w: r.boundingBox.width * 0.8 } : null;
+    }), new Promise(function (_, no) { setTimeout(no, 8000); })]);
+  }
+
   function leerFoto(file, lado) {
     estado[lado] = 'Cargando…'; pintar();
     function dibujar(src, w, h) {
-      // Recorte centrado al formato del antes/después (3:4 rostro, 5:4 labios): la IA devuelve el mismo y coinciden.
-      var a = aspecto(), cw = Math.min(w, h * a), ch = cw / a, cv = document.createElement('canvas');
+      if (R.camino === 'labios') return boca(src).then(function (m) { encuadrar(src, w, h, m); }, function () { encuadrar(src, w, h, null); });
+      encuadrar(src, w, h, null);
+    }
+    // Ventana para encuadrar: arrastrar para mover, barra para acercar. En labios arranca centrada en la boca si se encontró.
+    function encuadrar(src, w, h, m) {
+      var a = aspecto(), max = Math.min(w, h * a), cw = m ? Math.min(max, Math.max(m.w, 80)) : max, cx = m ? m.x : w / 2, cy = m ? m.y : h / 2, p = null;
+      var d = document.createElement('div'); d.className = 'modal';
+      d.innerHTML = '<div class="caja" role="dialog" aria-modal="true"><h2>Encuadra tu foto</h2><p class="hint" style="margin:0 0 10px;text-align:center">Arrastra para mover y usa la barra para acercar.' + (R.camino === 'labios' ? ' Deja tus labios en el centro.' : ' Deja tu rostro en el centro.') + '</p>' +
+        '<div class="encuadre" style="aspect-ratio:' + (a < 1 ? '3/4' : '5/4') + '"><canvas></canvas></div><input type="range" class="zoom" min="1" max="5" step="0.01" aria-label="Acercar o alejar">' +
+        '<button type="button" class="btn wa go" data-usar>Usar esta foto</button><button type="button" class="btn otro" data-cancelar>Cancelar</button></div>';
+      document.body.appendChild(d);
+      var c = d.querySelector('canvas'), z = d.querySelector('.zoom'), ctx = c.getContext('2d');
+      c.width = a < 1 ? 600 : 750; c.height = Math.round(c.width / a); z.value = max / cw;
+      function dib() {
+        cw = Math.min(max, cw); var ch = cw / a;
+        cx = Math.max(cw / 2, Math.min(w - cw / 2, cx)); cy = Math.max(ch / 2, Math.min(h - ch / 2, cy));
+        ctx.drawImage(src, cx - cw / 2, cy - ch / 2, cw, ch, 0, 0, c.width, c.height);
+      }
+      dib();
+      z.oninput = function () { cw = max / z.value; dib(); };
+      c.onpointerdown = function (e) { p = { x: e.clientX, y: e.clientY }; c.setPointerCapture(e.pointerId); };
+      c.onpointermove = function (e) { if (!p) return; var k = cw / c.clientWidth; cx -= (e.clientX - p.x) * k; cy -= (e.clientY - p.y) * k; p = { x: e.clientX, y: e.clientY }; dib(); };
+      c.onpointerup = c.onpointercancel = function () { p = null; };
+      d.querySelector('[data-usar]').onclick = function () { d.remove(); recortar(src, cx - cw / 2, cy - cw / a / 2, cw); };
+      d.querySelector('[data-cancelar]').onclick = function () { d.remove(); delete estado[lado]; pintar(); };
+    }
+    function recortar(src, x, y, cw) {
+      // Mismo formato que el antes/después (3:4 rostro, 5:4 labios): la IA devuelve el mismo y coinciden.
+      var a = aspecto(), cv = document.createElement('canvas');
       cv.width = a < 1 ? 768 : 1024; cv.height = Math.round(cv.width / a);
-      cv.getContext('2d').drawImage(src, (w - cw) / 2, (h - ch) / 2, cw, ch, 0, 0, cv.width, cv.height);
+      cv.getContext('2d').drawImage(src, x, y, cw, cw / a, 0, 0, cv.width, cv.height);
       fotos[lado] = cv.toDataURL('image/jpeg', 0.85); delete estado[lado]; guardar(); pintar();
     }
     function fallo(e) { estado[lado] = 'No pudimos leer esta foto. Prueba con otra (JPG o PNG) o una captura de pantalla.'; pintar(); }
