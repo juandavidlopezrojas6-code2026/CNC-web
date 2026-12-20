@@ -7,8 +7,33 @@
   var WA = '15615178169';
   var V = (window.LP && window.LP.variant) || 'A', q = new URLSearchParams(location.search), DEMO = q.get('demo') === '1';
   var el = document.getElementById('quiz');
+  // Registro en pantalla solo en modo prueba (?test=1): en el celular no hay consola para ver qué falla.
+  var DBG = (function () { try { return localStorage.getItem('cnc_is_test') === '1'; } catch (e) { return false; } })(), dbg = null;
+  function lg(m) {
+    if (!DBG) return;
+    if (!dbg) { dbg = document.createElement('pre'); dbg.id = 'dbg'; document.body.appendChild(dbg); lg(navigator.userAgent); }
+    dbg.textContent += new Date().toTimeString().slice(0, 8) + ' ' + m + '\n';
+  }
+  if (DBG) {
+    addEventListener('error', function (e) { lg('ERROR ' + e.message + ' @' + (e.lineno || '')); });
+    addEventListener('unhandledrejection', function (e) { lg('PROMESA ' + (e.reason && e.reason.message || e.reason)); });
+    ['touchstart', 'click', 'change'].forEach(function (t) {
+      document.addEventListener(t, function (e) {
+        var x = e.target; if (!x.closest || !x.closest('.fotos')) return;
+        var f = x.files && x.files[0];
+        lg(t + ' en ' + x.tagName.toLowerCase() + (x.getAttribute('data-foto') ? '[' + x.getAttribute('data-foto') + ']' : '') + (t === 'change' ? ' archivos=' + (x.files ? x.files.length : 'null') + (f ? ' ' + f.name + ' ' + f.type + ' ' + Math.round(f.size / 1024) + 'KB' : '') : ''));
+      }, true);
+    });
+  }
   var R = {}, path = [], i = 0, fotos = {}, sim = null, simErr = null, enviado = false, vista = 'frente';
   var estado = {};
+  // Íconos de línea (rostro de mujer) como guía de cada foto.
+  var PERFIL = '<svg viewBox="0 0 80 100" class="ico" aria-hidden="true"><path d="M44 16c10 0 17 8 17 19l6 11-5 2c1 2 1 4-1 5 1 2 0 4-2 5 1 3-1 6-6 6l-2 3c-2 3-6 4-9 3l1 13"/><path d="M44 16c-17-1-28 12-26 30 2 14-4 26-8 38M28 24c-4 10-2 22 4 30 3 4 4 8 3 12l-3 12"/><path d="M37 41c-3 0-4 7 0 8M51 32c3-2 6-2 8 0M53 37h4M56 58c2 0 3-1 4-2"/></svg>';
+  var ICONO = {
+    frente: '<svg viewBox="0 0 80 100" class="ico" aria-hidden="true"><path d="M40 12c-16 0-24 12-24 28 0 18 10 34 24 34s24-16 24-34c0-16-8-28-24-28z"/><path d="M16 38c-6 14-6 34-2 50M64 38c6 14 6 34 2 50M18 30c8-2 16-8 22-16 6 8 14 14 22 16"/><path d="M28 40c3-2 6-2 9 0M43 40c3-2 6-2 9 0M31 45h3M46 45h3M40 46v10l-3 2M33 63c4 3 10 3 14 0"/></svg>',
+    izquierdo: PERFIL.replace('class="ico"', 'class="ico" style="transform:scaleX(-1)"'),
+    derecho: PERFIL
+  };
   var LADOS = [['frente', 'De frente'], ['izquierdo', 'Lado izquierdo'], ['derecho', 'Lado derecho']];
 
   var FILTRO = {
@@ -91,7 +116,7 @@
         LADOS.map(function (l) {
           var f = fotos[l[0]], er = estado[l[0]] && estado[l[0]].length > 12;
           // Input nativo y visible, sin label ni trucos: es lo que abre la galería en cualquier celular.
-          return '<div class="foto"><img src="' + (f || '/img/guia-' + l[0] + '.webp') + '" alt="' + l[1] + '"' + (f ? '' : ' class="guia"') + '><strong>' + l[1] + '</strong>' +
+          return '<div class="foto">' + (f ? '<img src="' + f + '" alt="' + l[1] + '">' : ICONO[l[0]]) + '<strong>' + l[1] + '</strong>' +
             (estado[l[0]] ? '<small' + (er ? ' class="err"' : '') + '>' + esc(estado[l[0]]) + '</small>' : f ? '<small>✓ Lista</small>' : '') +
             '<input type="file" accept="image/*" class="fi" aria-label="Subir foto ' + l[1] + '" data-foto="' + l[0] + '"></div>';
         }).join('') + '</div>' +
@@ -182,20 +207,21 @@
   // Reduce la foto a máx. 1024 px en JPEG. Prueba createImageBitmap (lee más formatos en Android) y si no, <img>.
   // El estado queda escrito en la tarjeta: en el celular no se ven errores de consola.
   function leerFoto(file, lado) {
+    lg('leer ' + lado);
     estado[lado] = 'Cargando…'; pintar();
     function dibujar(src, w, h) {
       var k = Math.min(1, 1024 / Math.max(w, h)), cv = document.createElement('canvas');
       cv.width = Math.round(w * k); cv.height = Math.round(h * k);
       cv.getContext('2d').drawImage(src, 0, 0, cv.width, cv.height);
-      fotos[lado] = cv.toDataURL('image/jpeg', 0.85); delete estado[lado]; guardar(); pintar();
+      fotos[lado] = cv.toDataURL('image/jpeg', 0.85); lg('lista ' + lado + ' ' + w + 'x' + h); delete estado[lado]; guardar(); pintar();
     }
-    function fallo() { estado[lado] = 'No pudimos leer esta foto. Prueba con otra (JPG o PNG) o una captura de pantalla.'; pintar(); }
+    function fallo(e) { lg('no se pudo leer ' + lado + ' ' + (e && e.message || '')); estado[lado] = 'No pudimos leer esta foto. Prueba con otra (JPG o PNG) o una captura de pantalla.'; pintar(); }
     function conImg() {
       var img = new Image(), u = URL.createObjectURL(file);
       img.onload = function () { try { dibujar(img, img.naturalWidth, img.naturalHeight); } catch (e) { fallo(); } URL.revokeObjectURL(u); };
       img.onerror = fallo; img.src = u;
     }
-    if (window.createImageBitmap) createImageBitmap(file).then(function (bm) { try { dibujar(bm, bm.width, bm.height); } catch (e) { conImg(); } }, conImg);
+    if (window.createImageBitmap) createImageBitmap(file).then(function (bm) { try { dibujar(bm, bm.width, bm.height); } catch (e) { lg('bitmap dibujar ' + e.message); conImg(); } }, function (e) { lg('bitmap no ' + (e && e.message)); conImg(); });
     else conImg();
   }
 

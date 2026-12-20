@@ -55,3 +55,5 @@ textarea:focus,.in:focus{outline:none;border-color:var(--teal)}
 .fotos .foto img.guia{opacity:.9}
 .fi{width:100%;font-size:.7rem;color:var(--mut)}
 .fi::file-selector-button{display:block;width:100%;margin:0 0 4px;border:0;border-radius:999px;background:var(--teal);color:#fff;font:500 .78rem Poppins,sans-serif;padding:8px 4px;cursor:pointer}
+.ico{width:70px;height:88px;margin:6px auto;fill:none;stroke:var(--teal);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#dbg{position:fixed;left:0;right:0;bottom:0;max-height:38vh;overflow:auto;margin:0;padding:8px;background:rgba(0,0,0,.85);color:#9f9;font:11px/1.35 monospace;white-space:pre-wrap;z-index:99}
