@@ -27,13 +27,9 @@
   }
   var R = {}, path = [], i = 0, fotos = {}, sim = null, simErr = null, enviado = false, vista = 'frente';
   var estado = {};
-  // Íconos de línea (rostro de mujer) como guía de cada foto.
-  var PERFIL = '<svg viewBox="0 0 80 100" class="ico" aria-hidden="true"><path d="M44 16c10 0 17 8 17 19l6 11-5 2c1 2 1 4-1 5 1 2 0 4-2 5 1 3-1 6-6 6l-2 3c-2 3-6 4-9 3l1 13"/><path d="M44 16c-17-1-28 12-26 30 2 14-4 26-8 38M28 24c-4 10-2 22 4 30 3 4 4 8 3 12l-3 12"/><path d="M37 41c-3 0-4 7 0 8M51 32c3-2 6-2 8 0M53 37h4M56 58c2 0 3-1 4-2"/></svg>';
-  var ICONO = {
-    frente: '<svg viewBox="0 0 80 100" class="ico" aria-hidden="true"><path d="M40 12c-16 0-24 12-24 28 0 18 10 34 24 34s24-16 24-34c0-16-8-28-24-28z"/><path d="M16 38c-6 14-6 34-2 50M64 38c6 14 6 34 2 50M18 30c8-2 16-8 22-16 6 8 14 14 22 16"/><path d="M28 40c3-2 6-2 9 0M43 40c3-2 6-2 9 0M31 45h3M46 45h3M40 46v10l-3 2M33 63c4 3 10 3 14 0"/></svg>',
-    izquierdo: PERFIL.replace('class="ico"', 'class="ico" style="transform:scaleX(-1)"'),
-    derecho: PERFIL
-  };
+  // Ilustración de línea (rostro de mujer) como guía de cada foto.
+  var ICONO = {};
+  ['frente', 'izquierdo', 'derecho'].forEach(function (k) { ICONO[k] = '<img class="guia" src="/img/guia-' + k + '.webp" alt="" aria-hidden="true">'; });
   var LADOS = [['frente', 'De frente'], ['izquierdo', 'Lado izquierdo'], ['derecho', 'Lado derecho']];
 
   var FILTRO = {
