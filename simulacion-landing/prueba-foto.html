@@ -1,9 +1,0 @@
-<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Prueba de fotos</title>
-<style>body{font:16px sans-serif;padding:16px}label{display:block;margin:18px 0 6px;font-weight:bold}input{font-size:16px}#r{white-space:pre-wrap;background:#eee;padding:8px;margin-top:16px}</style></head><body>
-<h3>Prueba de subir foto (sin nada más en la página)</h3>
-<label>1. Con accept="image/*"</label><input type="file" accept="image/*" onchange="v(this,1)">
-<label>2. Sin accept (cualquier archivo)</label><input type="file" onchange="v(this,2)">
-<label>3. Con accept=".jpg,.jpeg,.png"</label><input type="file" accept=".jpg,.jpeg,.png" onchange="v(this,3)">
-<div id="r">Toca cada botón y dime cuál abre la galería.</div>
-<script>function v(i,n){var f=i.files[0];document.getElementById('r').textContent+='\n'+n+': '+(f?f.name+' '+f.type+' '+Math.round(f.size/1024)+'KB':'sin archivo');}</script>
-</body></html>

@@ -53,6 +53,5 @@ textarea:focus,.in:focus{outline:none;border-color:var(--teal)}
 .tabs .opt{justify-content:center;padding:8px 4px;font-size:.78rem}
 .fotos .foto{cursor:default}
 .fotos .foto img.guia{object-fit:contain;background:#fff;border-radius:10px}
-.fi{width:100%;font-size:.7rem;color:transparent}
-.fi::file-selector-button{display:block;width:100%;margin:0 0 4px;border:0;border-radius:999px;background:var(--teal);color:#fff;font:500 .7rem Poppins,sans-serif;padding:8px 4px;cursor:pointer}
-#dbg{position:fixed;left:0;right:0;bottom:0;max-height:38vh;overflow:auto;margin:0;padding:8px;background:rgba(0,0,0,.85);color:#9f9;font:11px/1.35 monospace;white-space:pre-wrap;z-index:99}
+.subir{display:block;width:100%;border-radius:999px;background:var(--teal);color:#fff;font:500 .74rem Poppins,sans-serif;padding:9px 2px;white-space:nowrap;text-align:center;cursor:pointer;position:relative}
+.fi{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
