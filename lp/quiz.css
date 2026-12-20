@@ -58,7 +58,7 @@ textarea:focus,.in:focus{outline:none;border-color:var(--teal)}
 
 .modal{position:fixed;inset:0;background:rgba(20,40,41,.55);display:flex;align-items:flex-start;justify-content:center;z-index:60;padding:10px;overflow:auto}
 .modal .caja{position:relative;background:#fff;width:100%;max-width:560px;border-radius:22px;padding:18px 16px 16px}
-.modal .in{margin-bottom:8px;padding:10px 14px}.modal .perm{margin:4px 0}.modal .go{margin-top:10px}
+.modal .in{margin-bottom:8px;padding:10px 14px}.modal .perm{margin:4px 0;font-size:.74rem;line-height:1.35}.modal .go{margin-top:10px}
 .modal .x{position:absolute;top:8px;right:12px;background:none;border:0;font-size:1.6rem;color:var(--mut);cursor:pointer}
 .modal h2{font-size:1.3rem;margin-bottom:12px;text-align:center}
 .cargando{text-align:center;padding:40px 0}

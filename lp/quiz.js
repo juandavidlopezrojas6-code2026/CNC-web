@@ -106,8 +106,7 @@
           '<input class="in" data-txt="nombre" placeholder="Tu nombre" autocomplete="name" value="' + esc(R.nombre || '') + '">' +
           '<input class="in" data-txt="telefono" placeholder="Tu teléfono (WhatsApp)" inputmode="tel" autocomplete="tel" value="' + esc(R.telefono || '') + '">' +
           '<input class="in" data-txt="correo" placeholder="Tu correo" type="email" autocomplete="email" value="' + esc(R.correo || '') + '">' +
-          '<label class="perm"><input type="checkbox" data-chk="permiso"' + (R.permiso ? ' checked' : '') + '> Autorizo a C&amp;C a usar mis fotos solo para hacer esta simulación y revisarla en mi valoración. No se publica. <a href="/#/politica-privacidad" target="_blank">Política de privacidad</a></label>' +
-          '<label class="perm"><input type="checkbox" data-chk="contacto"' + (R.contacto ? ' checked' : '') + '> Acepto que C&amp;C me escriba por WhatsApp, mensaje o correo sobre mi valoración.</label>' +
+          '<label class="perm"><input type="checkbox" data-chk="permiso"' + (R.permiso ? ' checked' : '') + '><span>Acepto que C&amp;C use mis fotos solo para esta simulación y me contacte sobre mi valoración. <a href="/#/politica-privacidad" target="_blank">Privacidad</a></span></label>' +
           '<button class="btn wa go" data-iniciar' + (ok ? '' : ' disabled') + '>Iniciar mi simulación</button></div></div>';
       }
     } else if (s === 'cargando') {
@@ -257,7 +256,7 @@
   el.addEventListener('focusin', function (e) { if (e.target.closest && e.target.closest('.modal')) setTimeout(function () { e.target.scrollIntoView({ block: 'center' }); }, 300); });
   el.addEventListener('change', function (e) {
     if (e.target.hasAttribute('data-foto') && e.target.files[0]) return leerFoto(e.target.files[0], e.target.getAttribute('data-foto'));
-    var k = e.target.getAttribute('data-chk'); if (k) { R[k] = e.target.checked; var t = document.createElement('div'); t.innerHTML = vista_html(); var b = el.querySelector('[data-iniciar]'); if (b) b.disabled = t.querySelector('[data-iniciar]').disabled; }
+    var k = e.target.getAttribute('data-chk'); if (k) { R[k] = e.target.checked; if (k === 'permiso') R.contacto = R.permiso; var t = document.createElement('div'); t.innerHTML = vista_html(); var b = el.querySelector('[data-iniciar]'); if (b) b.disabled = t.querySelector('[data-iniciar]').disabled; }
   });
   pintar();
 })();
