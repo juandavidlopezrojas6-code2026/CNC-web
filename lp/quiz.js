@@ -112,7 +112,7 @@
       h = final();
     }
     if (modal && s === 'escala') {
-      var ok = (R.nombre || '').trim().length > 1 && (R.telefono || '').replace(/\D/g, '').length >= 10 && /\S+@\S+\.\S+/.test(R.correo || '') && R.permiso && R.contacto;
+      var ok = (R.nombre || '').trim().length > 1 && (R.telefono || '').replace(/\D/g, '').length >= 10 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test((R.correo || '').replace(/\s/g, '')) && R.permiso && R.contacto;
       m = '<div class="modal" data-cerrar><div class="caja" role="dialog" aria-modal="true"><button type="button" class="x" data-cerrar aria-label="Cerrar">×</button>' +
         '<p class="eyebrow" style="text-align:center">Tu simulación está a un paso</p><h2>Para desbloquear tu resultado, llena tus datos</h2>' +
         '<input class="in" data-txt="nombre" placeholder="Tu nombre" autocomplete="name" value="' + esc(R.nombre || '') + '">' +
@@ -272,7 +272,7 @@
     if (DEMO) { setTimeout(function () { sim = fotos; listoSim(); }, 2500); return; }
     var datos = {}; Object.keys(R).forEach(function (k) { if (['nombre', 'telefono', 'correo'].indexOf(k) < 0) datos[k] = R[k]; });
     fetch(FN, { method: 'POST', headers: { apikey: KEY, Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ nombre: R.nombre.trim(), telefono: R.telefono.trim(), correo: R.correo.trim(), variante: V, respuestas: datos, fotos: (function () { var o = {}; lados().forEach(function (l) { o[l[0]] = fotos[l[0]]; }); return o; })(), visitante: (function () { try { return localStorage.getItem('cnc_visitor_id'); } catch (e) { return null; } })() }) })
+      body: JSON.stringify({ nombre: R.nombre.trim(), telefono: R.telefono.trim(), correo: R.correo.replace(/\s/g, ''), variante: V, respuestas: datos, fotos: (function () { var o = {}; lados().forEach(function (l) { o[l[0]] = fotos[l[0]]; }); return o; })(), visitante: (function () { try { return localStorage.getItem('cnc_visitor_id'); } catch (e) { return null; } })() }) })
       .then(function (r) { return r.json(); })
       .then(function (j) { if (j.ok && j.imagenes && j.imagenes.frente) sim = j.imagenes; else simErr = j.error || null; if (!simErr && !sim) simErr = 'No pudimos hacer la simulación ahora.'; })
       .catch(function () { simErr = 'No pudimos hacer la simulación ahora.'; })
