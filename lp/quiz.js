@@ -15,6 +15,7 @@
   var LADOS = [['frente', 'De frente'], ['izquierdo', 'Lado izquierdo'], ['derecho', 'Lado derecho']];
   // Labios (Juan, 20 dic): solo 2 fotos, de frente y de lado, con guías de labios.
   function lados() { return R.camino === 'labios' ? [['frente', 'De frente'], ['lado', 'De lado']] : LADOS; }
+  function aspecto() { return R.camino === 'labios' ? 5 / 4 : 3 / 4; }
   function icono(k) { return ICONO[R.camino === 'labios' ? 'labios-' + k : k]; }
 
   var FILTRO = {
@@ -176,7 +177,7 @@
   function final() {
     var t = sugeridos(), wa = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(resumen());
     var tabs = sim ? '<div class="tabs">' + lados().filter(function (l) { return sim[l[0]]; }).map(function (l) { return '<button type="button" class="opt' + (vista === l[0] ? ' on' : '') + '" data-vista="' + l[0] + '">' + l[1] + '</button>'; }).join('') + '</div>' : '';
-    var img = sim ? tabs + '<div class="ba" id="ba"><img src="' + sim[vista] + '" alt="Simulación con IA"><div class="top"><img src="' + fotos[vista] + '" alt="Tu foto"></div><div class="line"></div><span class="tag" style="left:10px">Antes</span><span class="tag" style="right:10px">Simulación IA</span><input type="range" min="0" max="100" value="50" aria-label="Comparar antes y simulación"></div><p class="hint" style="text-align:center;margin-top:6px">Desliza para comparar</p>' + tiempos()
+    var img = sim ? tabs + '<div class="ba" id="ba" style="aspect-ratio:' + (R.camino === 'labios' ? '5/4' : '3/4') + '"><img src="' + sim[vista] + '" alt="Simulación con IA"><div class="top"><img src="' + fotos[vista] + '" alt="Tu foto"></div><div class="line"></div><span class="tag" style="left:10px">Antes</span><span class="tag" style="right:10px">Simulación IA</span><input type="range" min="0" max="100" value="50" aria-label="Comparar antes y simulación"></div><p class="hint" style="text-align:center;margin-top:6px">Desliza para comparar</p>' + tiempos()
       : '<div class="aviso" style="background:var(--teals);color:#1f3d3e">' + esc(simErr || 'No pudimos hacer la simulación ahora.') + ' Andrea te la muestra en tu valoración.</div>';
     return '<div class="q"><p class="eyebrow" style="text-align:center">' + esc((R.nombre || '').trim().split(' ')[0]) + ', así se vería tu cambio</p>' + img +
       '<div class="aviso"><strong>Simulación con IA, no es un resultado real.</strong> Tu resultado depende de tu piel, tu cuerpo y lo que se defina en tu valoración.</div>' +
@@ -197,10 +198,10 @@
   function leerFoto(file, lado) {
     estado[lado] = 'Cargando…'; pintar();
     function dibujar(src, w, h) {
-      // Recorte centrado a 3:4 (768x1024): la IA devuelve el mismo formato y el antes/después coincide.
-      var cw = Math.min(w, h * 3 / 4), ch = cw * 4 / 3, cv = document.createElement('canvas');
-      cv.width = 768; cv.height = 1024;
-      cv.getContext('2d').drawImage(src, (w - cw) / 2, (h - ch) / 2, cw, ch, 0, 0, 768, 1024);
+      // Recorte centrado al formato del antes/después (3:4 rostro, 5:4 labios): la IA devuelve el mismo y coinciden.
+      var a = aspecto(), cw = Math.min(w, h * a), ch = cw / a, cv = document.createElement('canvas');
+      cv.width = a < 1 ? 768 : 1024; cv.height = Math.round(cv.width / a);
+      cv.getContext('2d').drawImage(src, (w - cw) / 2, (h - ch) / 2, cw, ch, 0, 0, cv.width, cv.height);
       fotos[lado] = cv.toDataURL('image/jpeg', 0.85); delete estado[lado]; guardar(); pintar();
     }
     function fallo(e) { estado[lado] = 'No pudimos leer esta foto. Prueba con otra (JPG o PNG) o una captura de pantalla.'; pintar(); }
