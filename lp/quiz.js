@@ -14,9 +14,10 @@
   ['frente', 'izquierdo', 'derecho', 'labios-frente', 'labios-lado'].forEach(function (k) { ICONO[k] = '<img class="guia" src="/img/guia-' + k + '.webp" alt="" aria-hidden="true">'; });
   var LADOS = [['frente', 'De frente'], ['izquierdo', 'Lado izquierdo'], ['derecho', 'Lado derecho']];
   // Labios (Juan, 20 dic): solo 2 fotos, de frente y de lado, con guías de labios.
-  function lados() { return R.camino === 'labios' ? [['frente', 'De frente'], ['lado', 'De lado']] : LADOS; }
+  // Labios y armonización (Juan, 20 dic 20:00): solo 2 fotos, de frente y de lado.
+  function lados() { return R.camino === 'labios' || R.camino === 'armonizacion' ? [['frente', 'De frente'], ['lado', 'De lado']] : LADOS; }
   function aspecto() { return R.camino === 'labios' ? 5 / 4 : 3 / 4; }
-  function icono(k) { return ICONO[R.camino === 'labios' ? 'labios-' + k : k]; }
+  function icono(k) { return ICONO[R.camino === 'labios' ? 'labios-' + k : k === 'lado' ? 'izquierdo' : k]; }
 
   var FILTRO = {
     A: { t: '¿Qué es eso que siempre te has querido regalar?', o: [['Una piel más uniforme y luminosa', 'piel'], ['Labios con más volumen', 'labios'], ['Un rostro más armónico (nariz, mentón, papada…)', 'armonizacion'], ['Un rostro más fresco y descansado', 'rejuvenecimiento']] },
