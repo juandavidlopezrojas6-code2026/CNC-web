@@ -252,6 +252,8 @@
     // Solo actualiza el botón: re-pintar mueve el cursor (en type=email no se puede restaurar).
     if (go && (s === 'q4' || s === 'foto')) { var t = document.createElement('div'); t.innerHTML = vista_html(); go.disabled = t.querySelector(sel).disabled; }
   });
+  // Con el teclado abierto, deja visible el campo y el botón de iniciar.
+  el.addEventListener('focusin', function (e) { if (e.target.closest && e.target.closest('.modal')) setTimeout(function () { e.target.scrollIntoView({ block: 'center' }); }, 300); });
   el.addEventListener('change', function (e) {
     if (e.target.hasAttribute('data-foto') && e.target.files[0]) return leerFoto(e.target.files[0], e.target.getAttribute('data-foto'));
     var k = e.target.getAttribute('data-chk'); if (k) { R[k] = e.target.checked; var t = document.createElement('div'); t.innerHTML = vista_html(); var b = el.querySelector('[data-iniciar]'); if (b) b.disabled = t.querySelector('[data-iniciar]').disabled; }
