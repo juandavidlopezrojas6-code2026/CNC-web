@@ -45,6 +45,7 @@ textarea:focus,.in:focus{outline:none;border-color:var(--teal)}
 @keyframes sp{to{transform:rotate(360deg)}}
 .err{color:#a33;font-size:.85rem;margin-top:8px}
 .fotos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.fotos.dos{grid-template-columns:repeat(2,1fr)}
 .fotos .foto{padding:10px 6px;margin:0;gap:4px;font-size:.8rem}
 .fotos .foto img{height:130px;width:100%;object-fit:cover;max-height:none}
 .sil{display:block;width:44px;height:56px;border-radius:50% 50% 45% 45%;border:2px solid var(--lav);margin:6px 0}

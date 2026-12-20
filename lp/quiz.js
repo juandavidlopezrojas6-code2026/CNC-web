@@ -11,8 +11,11 @@
   var estado = {};
   // Ilustración de línea (rostro de mujer) como guía de cada foto.
   var ICONO = {};
-  ['frente', 'izquierdo', 'derecho'].forEach(function (k) { ICONO[k] = '<img class="guia" src="/img/guia-' + k + '.webp" alt="" aria-hidden="true">'; });
+  ['frente', 'izquierdo', 'derecho', 'labios-frente', 'labios-lado'].forEach(function (k) { ICONO[k] = '<img class="guia" src="/img/guia-' + k + '.webp" alt="" aria-hidden="true">'; });
   var LADOS = [['frente', 'De frente'], ['izquierdo', 'Lado izquierdo'], ['derecho', 'Lado derecho']];
+  // Labios (Juan, 20 dic): solo 2 fotos, de frente y de lado, con guías de labios.
+  function lados() { return R.camino === 'labios' ? [['frente', 'De frente'], ['lado', 'De lado']] : LADOS; }
+  function icono(k) { return ICONO[R.camino === 'labios' ? 'labios-' + k : k]; }
 
   var FILTRO = {
     A: { t: '¿Qué es eso que siempre te has querido regalar?', o: [['Una piel más uniforme y luminosa', 'piel'], ['Labios con más volumen', 'labios'], ['Un rostro más armónico (nariz, mentón, papada…)', 'armonizacion'], ['Un rostro más fresco y descansado', 'rejuvenecimiento']] },
@@ -91,14 +94,14 @@
     } else if (s === 'escala') {
       h = '<h2>' + c().esc + '</h2><p class="hint" style="margin-top:0">Del 1 al 5</p><div class="scale opts">' + [1, 2, 3, 4, 5].map(function (x) { return '<button type="button" class="opt' + (R.escala === x ? ' on' : '') + '" data-k="escala" data-v="' + x + '">' + x + '</button>'; }).join('') + '</div><div class="scale-l"><span>Casi nada</span><span>Muchísimo</span></div>';
     } else if (s === 'foto') {
-      h = '<h2>Sube 3 fotos y mira tu simulación</h2><p class="hint" style="margin-top:0">Con buena luz, sin filtros ni maquillaje fuerte. Tus fotos son privadas: solo las ve el equipo de C&amp;C.</p><div class="fotos">' +
-        LADOS.map(function (l) {
+      h = '<h2>Sube ' + lados().length + ' fotos y mira tu simulación</h2><p class="hint" style="margin-top:0">' + (R.camino === 'labios' ? 'Fotos de cerca de tus labios, sin labial. ' : '') + 'Con buena luz, sin filtros ni maquillaje fuerte. Tus fotos son privadas: solo las ve el equipo de C&amp;C.</p><div class="fotos' + (lados().length === 2 ? ' dos' : '') + '">' +
+        lados().map(function (l) {
           var f = fotos[l[0]], er = estado[l[0]] && estado[l[0]].length > 12;
-          return '<div class="foto">' + (f ? '<img src="' + f + '" alt="' + l[1] + '">' : ICONO[l[0]]) + '<strong>' + l[1] + '</strong>' +
+          return '<div class="foto">' + (f ? '<img src="' + f + '" alt="' + l[1] + '">' : icono(l[0])) + '<strong>' + l[1] + '</strong>' +
             (estado[l[0]] ? '<small' + (er ? ' class="err"' : '') + '>' + esc(estado[l[0]]) + '</small>' : f ? '<small>✓ Lista</small>' : '') +
             '<label class="subir">' + (f ? 'Cambiar' : 'Subir foto') + '<input type="file" accept="image/*" class="fi" aria-label="Subir foto ' + l[1] + '" data-foto="' + l[0] + '"></label></div>';
         }).join('') + '</div>';
-      listo = !!(fotos.frente && fotos.izquierdo && fotos.derecho);
+      listo = lados().every(function (l) { return fotos[l[0]]; });
       if (modal) {
         var ok = (R.nombre || '').trim().length > 1 && (R.telefono || '').replace(/\D/g, '').length >= 10 && /\S+@\S+\.\S+/.test(R.correo || '') && R.permiso && R.contacto;
         m = '<div class="modal" data-cerrar><div class="caja" role="dialog" aria-modal="true"><button type="button" class="x" data-cerrar aria-label="Cerrar">×</button>' +
@@ -172,7 +175,7 @@
 
   function final() {
     var t = sugeridos(), wa = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(resumen());
-    var tabs = sim ? '<div class="tabs">' + LADOS.filter(function (l) { return sim[l[0]]; }).map(function (l) { return '<button type="button" class="opt' + (vista === l[0] ? ' on' : '') + '" data-vista="' + l[0] + '">' + l[1] + '</button>'; }).join('') + '</div>' : '';
+    var tabs = sim ? '<div class="tabs">' + lados().filter(function (l) { return sim[l[0]]; }).map(function (l) { return '<button type="button" class="opt' + (vista === l[0] ? ' on' : '') + '" data-vista="' + l[0] + '">' + l[1] + '</button>'; }).join('') + '</div>' : '';
     var img = sim ? tabs + '<div class="ba" id="ba"><img src="' + sim[vista] + '" alt="Simulación con IA"><div class="top"><img src="' + fotos[vista] + '" alt="Tu foto"></div><div class="line"></div><span class="tag" style="left:10px">Antes</span><span class="tag" style="right:10px">Simulación IA</span><input type="range" min="0" max="100" value="50" aria-label="Comparar antes y simulación"></div><p class="hint" style="text-align:center;margin-top:6px">Desliza para comparar</p>' + tiempos()
       : '<div class="aviso" style="background:var(--teals);color:#1f3d3e">' + esc(simErr || 'No pudimos hacer la simulación ahora.') + ' Andrea te la muestra en tu valoración.</div>';
     return '<div class="q"><p class="eyebrow" style="text-align:center">' + esc((R.nombre || '').trim().split(' ')[0]) + ', así se vería tu cambio</p>' + img +
@@ -221,7 +224,7 @@
     if (DEMO) { setTimeout(function () { sim = fotos; listoSim(); }, 2500); return; }
     var datos = {}; Object.keys(R).forEach(function (k) { if (['nombre', 'telefono', 'correo'].indexOf(k) < 0) datos[k] = R[k]; });
     fetch(FN, { method: 'POST', headers: { apikey: KEY, Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ nombre: R.nombre.trim(), telefono: R.telefono.trim(), correo: R.correo.trim(), variante: V, respuestas: datos, fotos: fotos, visitante: (function () { try { return localStorage.getItem('cnc_visitor_id'); } catch (e) { return null; } })() }) })
+      body: JSON.stringify({ nombre: R.nombre.trim(), telefono: R.telefono.trim(), correo: R.correo.trim(), variante: V, respuestas: datos, fotos: (function () { var o = {}; lados().forEach(function (l) { o[l[0]] = fotos[l[0]]; }); return o; })(), visitante: (function () { try { return localStorage.getItem('cnc_visitor_id'); } catch (e) { return null; } })() }) })
       .then(function (r) { return r.json(); })
       .then(function (j) { if (j.ok && j.imagenes && j.imagenes.frente) sim = j.imagenes; else simErr = j.error || null; if (!simErr && !sim) simErr = 'No pudimos hacer la simulación ahora.'; })
       .catch(function () { simErr = 'No pudimos hacer la simulación ahora.'; })
