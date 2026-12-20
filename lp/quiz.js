@@ -15,27 +15,27 @@
   var LADOS = [['frente', 'De frente'], ['izquierdo', 'Lado izquierdo'], ['derecho', 'Lado derecho']];
 
   var FILTRO = {
-    A: { t: '¿Qué es eso que siempre te has querido regalar?', o: [['Una piel sin manchas ni cicatrices', 'piel'], ['Labios con más volumen', 'labios'], ['Un rostro más armónico (nariz, mentón, papada…)', 'armonizacion'], ['Verme más joven, sin líneas tan marcadas', 'rejuvenecimiento']] },
-    B: { t: '¿Qué es lo que más te molesta al mirarte al espejo?', o: [['Mis manchas o cicatrices de acné', 'piel'], ['Mis labios delgados', 'labios'], ['Alguna zona de mi rostro (nariz, mentón, papada…)', 'armonizacion'], ['Mis líneas de expresión son muy marcadas', 'rejuvenecimiento']] }
+    A: { t: '¿Qué es eso que siempre te has querido regalar?', o: [['Una piel más uniforme y luminosa', 'piel'], ['Labios con más volumen', 'labios'], ['Un rostro más armónico (nariz, mentón, papada…)', 'armonizacion'], ['Un rostro más fresco y descansado', 'rejuvenecimiento']] },
+    B: { t: '¿Qué te gustaría realzar de tu rostro?', o: [['Unificar el tono y suavizar cicatrices', 'piel'], ['Dar más volumen a mis labios', 'labios'], ['Armonizar una zona (nariz, mentón, papada…)', 'armonizacion'], ['Suavizar mis líneas de expresión', 'rejuvenecimiento']] }
   }[V];
   var TIEMPO = { k: 'tiempo', p: '¿Hace cuánto las tienes?', o: ['Menos de 1 año', 'De 1 a 5 años', 'Más de 5 años'] };
   var CAM = {
     piel: { n: 'Piel (manchas o cicatrices)', hecho: '¿Alguna vez te has hecho un tratamiento para manchas o cicatrices?', hint: 'Por ejemplo IPL, láser, Morpheus8 o peeling.', sabes: '¿Sabes qué es Morpheus8 o el IPL (luz pulsada)?',
       q3: { t: '¿Qué te gustaría mejorar?', k: 'tipo', o: ['Manchas', 'Cicatrices de acné', 'Las dos'] },
       q4: { t: 'Cuéntanos un poco más', g: [{ k: 'como', p: '¿Cómo son?', o: ['Superficiales, apenas se notan', 'Se notan a simple vista', 'Profundas o grandes'] }, TIEMPO] },
-      esc: '¿Qué tan insegura te hacen sentir?' },
+      esc: '¿Qué tan importante es para ti este cambio?' },
     labios: { n: 'Labios', hecho: '¿Alguna vez te has hecho relleno de labios?', sabes: '¿Sabes qué es el relleno de labios con ácido hialurónico?',
       q3: { t: '¿Qué te gustaría lograr?', k: 'meta', multi: 1, hint: 'Puedes elegir varias', o: ['Más volumen', 'Definir el contorno', 'Que los dos lados se vean parejos', 'Hidratarlos sin cambiar mucho el tamaño'] },
-      q4: { t: '¿Cómo describirías tus labios hoy?', k: 'hoy', o: ['Muy delgados', 'Medianos', 'Me gustan, solo quiero un poco más'] },
-      esc: '¿Qué tan insegura te hacen sentir tus labios?' },
+      q4: { t: '¿Cómo describirías tus labios hoy?', k: 'hoy', o: ['Delgados', 'Medianos', 'Me gustan, solo quiero un poco más'] },
+      esc: '¿Qué tan importante es para ti este cambio?' },
     armonizacion: { n: 'Armonización facial', hecho: '¿Alguna vez te has hecho armonización facial o rellenos?', sabes: '¿Sabes qué es la armonización facial?',
       q3: { t: '¿Qué zonas te gustaría armonizar?', k: 'zonas', multi: 1, hint: 'Puedes elegir varias', o: ['Nariz', 'Pómulos', 'Cejas', 'Labios', 'Quijada', 'Mentón', 'Papada', 'Ojeras'] },
       q4: { texto: 'cambio' },
-      esc: '¿Qué tan insegura te hace sentir?' },
+      esc: '¿Qué tan importante es para ti este cambio?' },
     rejuvenecimiento: { n: 'Rejuvenecimiento (líneas de expresión)', hecho: '¿Alguna vez te has puesto Botox?', sabes: '¿Sabes qué es el Botox y cómo suaviza las líneas?',
-      q3: { t: '¿Dónde te molestan más las líneas?', k: 'zonas', multi: 1, hint: 'Puedes elegir varias', o: ['Frente', 'Entrecejo', 'Patas de gallo', 'Alrededor de la boca', 'Cuello'] },
+      q3: { t: '¿En qué zonas te gustaría suavizar las líneas?', k: 'zonas', multi: 1, hint: 'Puedes elegir varias', o: ['Frente', 'Entrecejo', 'Patas de gallo', 'Alrededor de la boca', 'Cuello'] },
       q4: { t: 'Cuéntanos un poco más', g: [{ k: 'como', p: '¿Cómo son tus líneas?', o: ['Solo se ven cuando hago gestos', 'Se ven un poco sin hacer gestos', 'Son profundas aun sin hacer gestos'] }, TIEMPO] },
-      esc: '¿Qué tan insegura te hacen sentir?' }
+      esc: '¿Qué tan importante es para ti este cambio?' }
   };
 
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -100,7 +100,7 @@
         '<input class="in" data-txt="nombre" placeholder="Tu nombre" autocomplete="name" value="' + esc(R.nombre || '') + '">' +
         '<input class="in" data-txt="telefono" placeholder="Tu teléfono (WhatsApp)" inputmode="tel" autocomplete="tel" value="' + esc(R.telefono || '') + '">' +
         '<input class="in" data-txt="correo" placeholder="Tu correo" type="email" autocomplete="email" value="' + esc(R.correo || '') + '">' +
-        '<label class="perm"><input type="checkbox" data-chk="permiso"' + (R.permiso ? ' checked' : '') + '> Autorizo a C&amp;C a usar mis fotos solo para hacer esta simulación y revisarla en mi valoración. No se publica.</label>' +
+        '<label class="perm"><input type="checkbox" data-chk="permiso"' + (R.permiso ? ' checked' : '') + '> Autorizo a C&amp;C a usar mis fotos solo para hacer esta simulación y revisarla en mi valoración. No se publica. <a href="/#/politica-privacidad" target="_blank">Política de privacidad</a></label>' +
         '<label class="perm"><input type="checkbox" data-chk="contacto"' + (R.contacto ? ' checked' : '') + '> Acepto que C&amp;C me escriba por WhatsApp, mensaje o correo sobre mi valoración.</label>';
       listo = !!(fotos.frente && fotos.izquierdo && fotos.derecho && (R.nombre || '').trim().length > 1 && (R.telefono || '').replace(/\D/g, '').length >= 10 && /\S+@\S+\.\S+/.test(R.correo || '') && R.permiso && R.contacto);
     } else if (s === 'cuando') {
@@ -159,7 +159,7 @@
       if (z.indexOf('Cejas') > -1) t.push(['Cejas (Botox)', 'Cambio aproximado en 2 semanas, con 1 sesión.']);
       if (z.indexOf('Papada') > -1) t.push(['Papada (Morpheus8 o Forma)', 'Cambio aproximado en 3 meses, con varias sesiones según tu valoración.']);
     }
-    return '<ul class="trat" style="margin-top:12px">' + t.map(function (x) { return '<li><strong style="font-weight:500">' + x[0] + ':</strong> ' + x[1] + '</li>'; }).join('') + '</ul>';
+    return '<ul class="trat" style="margin-top:12px">' + t.map(function (x) { return '<li><strong style="font-weight:500">' + x[0] + ':</strong> ' + x[1] + '</li>'; }).join('') + '</ul><p class="hint" style="margin-top:4px">Tiempos aproximados. Los resultados varían de persona a persona.</p>';
   }
 
   function final() {
