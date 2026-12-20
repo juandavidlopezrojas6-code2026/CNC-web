@@ -64,7 +64,8 @@
   }
   function zonaTexto() { var z = arr(R.zonas); return z.length === 1 ? 'tu ' + z[0].toLowerCase() : 'esas zonas'; }
 
-  function pintar() {
+  function pintar() { el.innerHTML = vista_html(); if (path[i] === 'final') slider(); }
+  function vista_html() {
     path = pasos();
     var s = path[i], h = '', n = NUM[s], listo = true;
     if (s === 'hero') {
@@ -115,8 +116,7 @@
       var dis = s === 'cuando' ? !(R.cuando && (sim || simErr)) : s === 'escala' ? !R.escala : !listo;
       h += '<button class="btn wa go" data-next' + (dis ? ' disabled' : '') + '>' + sig + '</button>';
     }
-    el.innerHTML = h;
-    if (s === 'final') slider();
+    return h;
   }
 
   function sugeridos() {
@@ -237,7 +237,8 @@
     var k = e.target.getAttribute('data-txt'); if (!k) return;
     R[k] = e.target.value; guardar();
     var go = el.querySelector('[data-next]'), s = path[i];
-    if (go && (s === 'q4' || s === 'foto')) { var pos = e.target.selectionStart; pintar(); var n = el.querySelector('[data-txt="' + k + '"]'); n.focus(); try { n.setSelectionRange(pos, pos); } catch (x) {} }
+    // Solo actualiza el botón: re-pintar mueve el cursor (en type=email no se puede restaurar).
+    if (go && (s === 'q4' || s === 'foto')) { var t = document.createElement('div'); t.innerHTML = vista_html(); go.disabled = t.querySelector('[data-next]').disabled; }
   });
   el.addEventListener('change', function (e) {
     if (e.target.hasAttribute('data-foto') && e.target.files[0]) return leerFoto(e.target.files[0], e.target.getAttribute('data-foto'));
