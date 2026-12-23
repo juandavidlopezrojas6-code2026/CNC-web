@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex, nofollow">
+<title>Simulación con IA | C&amp;C Wellness Med Spa</title>
+<script>
+// Reparte 50/50 entre A y B. Quien ya vino vuelve a ver la misma versión. ?v=a o ?v=b fuerza una (para revisar).
+(function () {
+  var k = 'cnc_ab_simulacion-ia', q = new URLSearchParams(location.search), v = (q.get('v') || '').toLowerCase();
+  if (v !== 'a' && v !== 'b') { try { v = localStorage.getItem(k); } catch (e) {} }
+  if (v !== 'a' && v !== 'b') v = Math.random() < 0.5 ? 'a' : 'b';
+  try { localStorage.setItem(k, v); } catch (e) {}
+  q.delete('v'); var s = q.toString();
+  location.replace('/simulacion-landing/' + v + (s ? '?' + s : '') + location.hash);
+})();
+</script></head><body style="background:#fff"></body></html>

@@ -20,6 +20,7 @@
   }
   var name = 'Landing ' + LP.slug.split('-').map(function (w) { return w[0].toUpperCase() + w.slice(1); }).join(' ') + ' ' + LP.variant;
   send('page_view', name);
+  window.LPsend = send; // el cuestionario marca el lead al dejar sus datos
   // Cada clic en WhatsApp o en agendar cuenta como "lead" (lo que el panel usa para la conversión).
   document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('[data-lead]'); if (a) send('lead', a.getAttribute('data-lead')); });
 })();
