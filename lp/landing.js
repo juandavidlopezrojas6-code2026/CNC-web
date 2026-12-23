@@ -1,5 +1,8 @@
 // Landings A/B: registra vistas y clics en analytics_events (Supabase CNC) para la pestaña "Landing" del panel.
 // La página define antes: window.LP = { slug: 'armonizacion-facial', variant: 'A' }.
+// Meta Pixel de C&C (Juan, 22 dic). PageView y Lead salen abajo con el mismo event_id que Supabase (sirve para la API de conversiones).
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1131419339928138');
 (function () {
   var SB = 'https://giuprrtfmblfcxlxpibk.supabase.co/rest/v1/analytics_events';
   var KEY = 'sb_publishable_A8dUD2tNOsEra2ZndFeXGg_MIuH6siK';

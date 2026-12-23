@@ -339,6 +339,15 @@ h1 em,h2 em,h3 em{color:var(--teal);background:linear-gradient(transparent 64%,r
 /* Números de los detalles: solo con ?n=1 en el link */
 .dnum{position:absolute;z-index:30;top:10px;left:10px;width:34px;height:34px;border-radius:50%;background:#1f2430;color:#fff;font:600 15px/34px Poppins,sans-serif;text-align:center;box-shadow:0 0 0 3px #fff,0 4px 12px rgba(0,0,0,.35);letter-spacing:0;pointer-events:none}
 </style>
+<script>
+// Meta Pixel de C&C (Juan, 22 dic): visita + clics a WhatsApp/llamar (Contact) y a agendar (Schedule).
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1131419339928138'); fbq('track', 'PageView');
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href]'); if (!a) return; var h = a.getAttribute('href');
+  if (/wa\.me|whatsapp|^tel:/i.test(h)) fbq('track', 'Contact'); else if (/leadconnectorhq|msgsndr|booking/i.test(h)) fbq('track', 'Schedule');
+});
+</script>
 </head>
 <body>
 <header>
