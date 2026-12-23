@@ -7,7 +7,7 @@
   var WA = '15616152777';
   var V = (window.LP && window.LP.variant) || 'A', q = new URLSearchParams(location.search), DEMO = q.get('demo') === '1';
   var el = document.getElementById('quiz');
-  var R = {}, path = [], i = 0, fotos = {}, sim = null, simErr = null, enviado = false, vista = 'frente', modal = false;
+  var R = {}, path = [], i = 0, fotos = {}, sim = null, simId = null, simErr = null, enviado = false, vista = 'frente', modal = false;
   var estado = {};
   // Ilustración de línea (rostro de mujer) como guía de cada foto.
   var ICONO = {};
@@ -274,13 +274,17 @@
     fetch(FN, { method: 'POST', headers: { apikey: KEY, Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json' },
       body: JSON.stringify({ nombre: R.nombre.trim(), telefono: R.telefono.trim(), correo: R.correo.replace(/\s/g, ''), variante: V, respuestas: datos, fotos: (function () { var o = {}; lados().forEach(function (l) { o[l[0]] = fotos[l[0]]; }); return o; })(), visitante: (function () { try { return localStorage.getItem('cnc_visitor_id'); } catch (e) { return null; } })() }) })
       .then(function (r) { return r.json(); })
-      .then(function (j) { if (j.ok && j.imagenes && j.imagenes.frente) sim = j.imagenes; else simErr = j.error || null; if (!simErr && !sim) simErr = 'No pudimos hacer la simulación ahora.'; })
+      .then(function (j) { simId = j.id || null; if (j.ok && j.imagenes && j.imagenes.frente) sim = j.imagenes; else simErr = j.error || null; if (!simErr && !sim) simErr = 'No pudimos hacer la simulación ahora.'; })
       .catch(function () { simErr = 'No pudimos hacer la simulación ahora.'; })
       .then(listoSim);
   }
   function listoSim() { if (path[i] === 'cargando') ir(1); }
 
   el.addEventListener('click', function (e) {
+    // Juan 23 dic: clic en WhatsApp -> etiqueta "interesado" en su contacto de GoHighLevel.
+    if (simId && e.target.closest && e.target.closest('[data-lead="whatsapp"]')) {
+      try { fetch(FN, { method: 'POST', keepalive: true, headers: { apikey: KEY, Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ accion: 'interesado', id: simId }) }); } catch (x) {}
+    }
     if (e.target.hasAttribute('data-cerrar')) { modal = false; return pintar(); }
     var t = e.target.closest('button'); if (!t) return;
     if (t.hasAttribute('data-iniciar')) { modal = false; simular(); return ir(1); }
