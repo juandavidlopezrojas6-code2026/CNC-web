@@ -12,10 +12,10 @@
   // Ilustración de línea (rostro de mujer) como guía de cada foto.
   var ICONO = {};
   ['frente', 'izquierdo', 'derecho', 'labios-frente', 'labios-lado'].forEach(function (k) { ICONO[k] = '<img class="guia" src="/img/guia-' + k + '.webp" alt="" aria-hidden="true">'; });
-  var LADOS = [['frente', 'De frente'], ['izquierdo', 'Lado izquierdo'], ['derecho', 'Lado derecho']];
   // Labios (Juan, 20 dic): solo 2 fotos, de frente y de lado, con guías de labios.
   // Labios y armonización (Juan, 20 dic 20:00): solo 2 fotos, de frente y de lado.
-  function lados() { return R.camino === 'labios' || R.camino === 'armonizacion' ? [['frente', 'De frente'], ['lado', 'De lado']] : LADOS; }
+  // Juan 22 dic: todos los caminos piden solo 2 fotos (frente y lado).
+  function lados() { return [['frente', 'De frente'], ['lado', 'De lado']]; }
   function aspecto() { return R.camino === 'labios' ? 5 / 4 : 3 / 4; }
   function icono(k) { return ICONO[R.camino === 'labios' ? 'labios-' + k : k === 'lado' ? 'izquierdo' : k]; }
 
