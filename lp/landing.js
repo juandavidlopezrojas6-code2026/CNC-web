@@ -27,7 +27,8 @@ function cncCapi(name, extra) {
   function send(event_type, service_id, user) {
     var row = Object.assign({}, base, { event_type: event_type, service_id: service_id, event_id: Date.now() + '_' + Math.random().toString(36).slice(2, 11) });
     try { fetch(SB, { method: 'POST', keepalive: true, headers: { apikey: KEY, 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify(row) }); } catch (e) {}
-    cncCapi(event_type === 'lead' ? 'Lead' : 'PageView', Object.assign({ event_id: row.event_id }, user || {}));
+    // Meta (Juan, 22 dic): Lead = dejó sus datos en el formulario; Contact = clic a WhatsApp o agendar. En Supabase ambos siguen como 'lead'.
+    cncCapi(event_type !== 'lead' ? 'PageView' : service_id === 'formulario' ? 'Lead' : 'Contact', Object.assign({ event_id: row.event_id }, user || {}));
   }
   var name = 'Landing ' + LP.slug.split('-').map(function (w) { return w[0].toUpperCase() + w.slice(1); }).join(' ') + ' ' + LP.variant;
   send('page_view', name);
