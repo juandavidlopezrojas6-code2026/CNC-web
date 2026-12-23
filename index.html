@@ -342,10 +342,19 @@ h1 em,h2 em,h3 em{color:var(--teal);background:linear-gradient(transparent 64%,r
 <script>
 // Meta Pixel de C&C (Juan, 22 dic): visita + clics a WhatsApp/llamar (Contact) y a agendar (Schedule).
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '1131419339928138'); fbq('track', 'PageView');
+fbq('init', '1131419339928138');
+// API de conversiones (función meta-capi en Supabase): cada evento sale por el Pixel y por el servidor con el mismo id.
+function cncCapi(name, extra) {
+  var id = Date.now() + '_' + Math.random().toString(36).slice(2, 11), ck = function (k) { var m = document.cookie.match('(?:^|; )' + k + '=([^;]*)'); return m ? m[1] : ''; };
+  var fbc = ck('_fbc'), fbclid = new URLSearchParams(location.search).get('fbclid'); if (!fbc && fbclid) fbc = 'fb.1.' + Date.now() + '.' + fbclid;
+  if (window.fbq) fbq('track', name, {}, { eventID: id });
+  try { fetch('https://giuprrtfmblfcxlxpibk.supabase.co/functions/v1/meta-capi', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.assign({ event_name: name, event_id: id, url: location.href, fbp: ck('_fbp'), fbc: fbc }, extra || {})) }); } catch (e) {}
+  return id;
+}
+cncCapi('PageView');
 document.addEventListener('click', function (e) {
   var a = e.target.closest && e.target.closest('a[href]'); if (!a) return; var h = a.getAttribute('href');
-  if (/wa\.me|whatsapp|^tel:/i.test(h)) fbq('track', 'Contact'); else if (/leadconnectorhq|msgsndr|booking/i.test(h)) fbq('track', 'Schedule');
+  if (/wa\.me|whatsapp|^tel:/i.test(h)) cncCapi('Contact'); else if (/leadconnectorhq|msgsndr|booking/i.test(h)) cncCapi('Schedule');
 });
 </script>
 </head>
@@ -480,7 +489,7 @@ document.addEventListener('click', function (e) {
 <footer class="ft" id="contacto">
 <div class="curva flip" style="margin:clamp(24px,4vw,56px) 0" aria-hidden="true"><svg viewBox="0 0 1440 150" preserveAspectRatio="none"><path d="M0 118 C 360 44, 720 160, 1440 54" fill="none" stroke="#b8955a" stroke-width="1.2"/><path d="M0 136 C 380 70, 760 170, 1440 80" fill="none" stroke="#0D7E82" stroke-width="1" opacity=".5"/></svg></div>
   <div class="ft-w">
-    <a class="btn" href="https://wa.me/15615178169" style="display:flex;width:fit-content;max-width:100%;margin:0 auto 32px;padding:12px 28px">Escríbenos por WhatsApp · (561) 517-8169</a>
+    <a class="btn" href="https://wa.me/15616152777" style="display:flex;width:fit-content;max-width:100%;margin:0 auto 32px;padding:12px 28px">Escríbenos por WhatsApp · (561) 615-2777</a>
     <div class="ft-pay"><h3 class="h4">Medios de pago</h3><ul><li><img src="img/pagos/zelle.png" width="175" height="96" alt="Zelle"></li><li><img src="img/pagos/cashapp.png" width="434" height="96" alt="Cash App"></li><li><img src="img/pagos/visa-mastercard.png" width="332" height="96" alt="Visa y Mastercard"></li><li><img src="img/pagos/amex.png" width="273" height="96" alt="American Express"></li></ul></div>
     <div class="ft-pol"><h3 class="h4">Políticas</h3><ul><li><a href="#/politica-privacidad">Privacidad</a></li><li><a href="#/terminos">Términos</a></li><li><a href="#/politica-cancelacion">Cancelación</a></li></ul></div>
     <div class="ft-grid">
@@ -589,7 +598,7 @@ let x0=null,s0=0;t.addEventListener('touchstart',e=>{x0=e.touches[0].clientX;s0=
 nav.addEventListener('click',e=>{const b=e.target.closest('.fbtn');if(b){stop=true;go(+b.dataset.d)}});
 ['touchstart','pointerdown','wheel'].forEach(ev=>t.addEventListener(ev,()=>stop=true,{passive:true}));
 setInterval(()=>{if(!stop&&mq.matches&&!document.hidden)go(0)},7000)});mcarInit()</script>
-<a class="wa-float" href="https://wa.me/15615178169" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path fill="#fff" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.7c-2 0-3.9-.5-5.6-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.7 10.7 0 1 1 16 26.7zm5.9-8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8.8 8.8 0 0 1-4.4-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.3 1.4 3.5c.2.2 2.4 3.6 5.8 5.1 2.1.9 3 1 4 .8.7-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.1-.3-.2-.6-.3z"/></svg></a>
+<a class="wa-float" href="https://wa.me/15616152777" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path fill="#fff" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.7c-2 0-3.9-.5-5.6-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.7 10.7 0 1 1 16 26.7zm5.9-8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8.8 8.8 0 0 1-4.4-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.3 1.4 3.5c.2.2 2.4 3.6 5.8 5.1 2.1.9 3 1 4 .8.7-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.1-.3-.2-.6-.3z"/></svg></a>
 <style>.wa-float{position:fixed;right:20px;bottom:20px;z-index:999998;width:54px;height:54px;border-radius:50%;background:#0D7E82;display:grid;place-items:center;box-shadow:0 10px 24px -8px rgba(0,0,0,.35);transition:transform .2s}.wa-float:hover{transform:scale(1.06)}</style>
 <div class="gtranslate_wrapper"></div>
 <script>window.gtranslateSettings = {"default_language":"es","native_language_names":true,"languages":["es","en"],"detect_browser_language":true,"wrapper_selector":".gtranslate_wrapper","switcher_horizontal_position":"left","switcher_vertical_position":"bottom","float_switcher_open_direction":"top","alt_flags":{"en":"usa","es":"mexico"}}</script>
