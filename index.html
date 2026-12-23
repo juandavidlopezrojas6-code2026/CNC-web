@@ -157,7 +157,7 @@ header .btn{min-height:44px;padding:0 22px;font-size:13px}
 
 .tests{background:var(--rosa)}
 .tests .lbl{color:var(--ink)}
-.gcar{position:relative;margin-top:44px;display:flex;align-items:center;gap:10px}.gtrack{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:6px 2px 14px;scrollbar-width:none;flex:1}.gtrack::-webkit-scrollbar{display:none}.gcard{flex:0 0 calc((100% - 36px)/3);scroll-snap-align:start;background:#fff;border-radius:22px;padding:22px;text-align:left;box-shadow:0 6px 18px rgba(0,0,0,.07)}.gtop{display:flex;align-items:center;gap:12px}.gtop b{display:block;font-weight:500;font-size:15px}.gtop small{color:var(--mute);font-size:12px}.gav{width:38px;height:38px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-weight:500}.gst{color:#F4B400;letter-spacing:2px;margin:12px 0 8px}.gcard p{margin:0;font-size:15px;line-height:1.6}.garr{flex:none;width:38px;height:38px;border-radius:50%;border:1px solid var(--ink);background:transparent;font-size:22px;line-height:1;cursor:pointer;color:var(--ink)}@media(max-width:780px){.gcard{flex-basis:84%}.garr{display:none}}
+.lc_reviews_widget{display:block;margin-top:44px;border:0}
 .q{text-align:center}
 .q::before{content:"\201C";display:block;font-family:var(--serif);font-size:72px;line-height:.6;color:#fff;margin-bottom:18px}
 .q blockquote{margin:0;font-family:var(--serif);font-style:italic;font-size:18px;line-height:1.6}
@@ -296,10 +296,7 @@ h1 em,h2 em,h3 em{color:var(--teal);background:linear-gradient(transparent 64%,r
 .team.sm{gap:40px;max-width:700px}@media(max-width:560px){.team.sm{gap:30px;padding:16px 28px 14px;scroll-padding-inline:28px}}
 /* D11 Testimonios con degradado rosa a lavanda y comillas doradas */
 .tests{background:linear-gradient(135deg,#e7cfce,var(--rosa) 40%,#cdbfce)}
-.gcard{position:relative;box-shadow:0 24px 40px -26px rgba(31,36,48,.55)!important}
 .tests h2 em{color:#0a5f63;background:linear-gradient(transparent 64%,rgba(255,255,255,.55) 64% 92%,transparent 92%)}
-.gtrack{padding-bottom:40px}
-.gcard::after{content:"\201D";position:absolute;top:4px;right:18px;font:400 64px/1 var(--serif);color:var(--gold);opacity:.55}
 /* D12 Tecnología InMode: foto oficial de cada equipo sin fondo sobre el arco de color, con sombra suave */
 .tec{background:linear-gradient(180deg,#fff,var(--teals) 50%,#fff)}
 .tec-i{border:0;box-shadow:0 26px 50px -32px rgba(31,36,48,.55)}
@@ -440,12 +437,7 @@ document.addEventListener('click', function (e) {
   <div class="w c">
     <span class="lbl">Testimonios</span>
     <h2>Lo que dicen de <em>nosotras</em></h2>
-    <!-- shortcut: tarjetas de ejemplo; reemplazar por las reseñas reales de Google (widget o API) cuando se vincule el perfil -->
-    <div class="gcar" aria-roledescription="carrusel" aria-label="Reseñas de Google">
-      <button class="garr" type="button" data-d="-1" aria-label="Anterior">‹</button>
-      <div class="gtrack" tabindex="0"><article class="gcard"><div class="gtop"><span class="gav" aria-hidden="true">G</span><div><b>Reseña de ejemplo</b><small>Google</small></div></div><div class="gst" aria-label="Calificación de ejemplo">★★★★★</div><p>Aquí aparecerá una reseña real de Google de una clienta de C&amp;C.</p></article><article class="gcard"><div class="gtop"><span class="gav" aria-hidden="true">G</span><div><b>Reseña de ejemplo</b><small>Google</small></div></div><div class="gst" aria-label="Calificación de ejemplo">★★★★★</div><p>Espacio para el texto de una reseña de Google, tal como la escribió la clienta.</p></article><article class="gcard"><div class="gtop"><span class="gav" aria-hidden="true">G</span><div><b>Reseña de ejemplo</b><small>Google</small></div></div><div class="gst" aria-label="Calificación de ejemplo">★★★★★</div><p>Cuando se conecte Google, este carrusel mostrará las reseñas reales y su calificación.</p></article><article class="gcard"><div class="gtop"><span class="gav" aria-hidden="true">G</span><div><b>Reseña de ejemplo</b><small>Google</small></div></div><div class="gst" aria-label="Calificación de ejemplo">★★★★★</div><p>Aquí se verá el nombre que aparece en Google y una frase sobre su experiencia.</p></article><article class="gcard"><div class="gtop"><span class="gav" aria-hidden="true">G</span><div><b>Reseña de ejemplo</b><small>Google</small></div></div><div class="gst" aria-label="Calificación de ejemplo">★★★★★</div><p>Ejemplo de tarjeta: estrellas, texto de la reseña y fecha de publicación.</p></article></div>
-      <button class="garr" type="button" data-d="1" aria-label="Siguiente">›</button>
-    </div>
+    <iframe loading="lazy" class="lc_reviews_widget" title="Reseñas de Google" src="https://reputationhub.site/reputation/widgets/review_widget/aKdf0PNF6VXV3kOyuWTv?widgetId=6b2c0dc28fcf38974dc97c1b" frameborder="0" scrolling="no" style="min-width:100%;width:100%"></iframe>
   </div>
 </section>
 
@@ -575,7 +567,7 @@ function seo(){const h=VK();let t,d;
 addEventListener('hashchange',seo);seo();
 }
 </script>
-<script>document.addEventListener('click',e=>{const b=e.target.closest('.garr');if(!b)return;const t=b.parentNode.querySelector('.gtrack');t.scrollBy({left:b.dataset.d*t.querySelector('.gcard').offsetWidth*1.05})})</script>
+<script defer src="https://reputationhub.site/reputation/assets/review-widget.js"></script>
 <script>
 {
 // D1 barra de lectura
@@ -583,7 +575,7 @@ const b=document.createElement('div');b.id='d1bar';document.body.appendChild(b);
 const up=()=>{const h=document.documentElement;b.style.transform='scaleX('+(h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight))+')'};addEventListener('scroll',up,{passive:true});up();
 // D16 aparición al bajar (se vuelve a aplicar al cambiar de vista)
 const io='IntersectionObserver' in window&&new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
-const rv=()=>{if(!io)return;document.querySelectorAll('main:not([hidden]) :is(section h2,section .lead,.fam,.tec-i,.team>div,.gcar,.faq details,.space .big,.excel-f figure,.cat,.facts)').forEach(el=>{if(!el.classList.contains('rv')){el.classList.add('rv');io.observe(el)}})};
+const rv=()=>{if(!io)return;document.querySelectorAll('main:not([hidden]) :is(section h2,section .lead,.fam,.tec-i,.team>div,.lc_reviews_widget,.faq details,.space .big,.excel-f figure,.cat,.facts)').forEach(el=>{if(!el.classList.contains('rv')){el.classList.add('rv');io.observe(el)}})};
 rv();addEventListener('hashchange',()=>setTimeout(rv,30));
 // Números de los detalles con ?n=1
 if(/[?&]n=1/.test(location.search)){const M=[[2,'.hero'],[3,'.hero .frame'],[4,'#servicios h2'],[5,'#servicios .lbl'],[6,'.hero .btn'],[7,'.fam'],[8,'.space'],[9,'.trust'],[10,'.team>div'],[11,'.tests'],[12,'.tec'],[13,'.memb'],[14,'.faq'],[15,'.ft'],[16,'.tec-g']];
