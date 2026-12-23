@@ -268,7 +268,7 @@
   function simular() {
     if (enviado) return; enviado = true;
     try { sessionStorage.removeItem('cnc_quiz'); } catch (e) {}
-    if (window.LPsend) window.LPsend('lead', 'formulario');
+    if (window.LPsend) window.LPsend('lead', 'formulario', { em: (R.correo || '').replace(/\s/g, ''), ph: R.telefono || '' });
     if (DEMO) { setTimeout(function () { sim = fotos; listoSim(); }, 2500); return; }
     var datos = {}; Object.keys(R).forEach(function (k) { if (['nombre', 'telefono', 'correo'].indexOf(k) < 0) datos[k] = R[k]; });
     fetch(FN, { method: 'POST', headers: { apikey: KEY, Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json' },
