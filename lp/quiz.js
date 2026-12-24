@@ -56,7 +56,16 @@
   }
   var NUM = { filtro: 1, hecho: 2, foto: 3, q3: 4, q4: 5, escala: 6 };
 
-  function ir(d) { path = pasos(); i = Math.max(0, Math.min(path.length - 1, i + d)); guardar(); pintar(); scrollTo(0, 0); }
+  // Pestaña "Landing" del panel: a qué paso llega cada persona y qué responde (sin nombre, contacto, fotos ni texto libre).
+  var PASO = { filtro: FILTRO.t, hecho: '¿Se ha hecho antes este tratamiento?', foto: 'Subir las 2 fotos', q3: '¿Qué le gustaría lograr?', q4: 'Detalles de su caso', escala: '¿Qué tan importante es este cambio?' }, vistos = {};
+  function medir(tipo, d) { if (!DEMO && window.LPpaso) window.LPpaso(Object.assign({ event_type: tipo, servicio: R.camino ? c().n : null }, d)); }
+  function medirPaso() { var s = path[i]; if (vistos[s]) return; vistos[s] = 1; if (NUM[s]) medir('quiz_step', { paso: NUM[s], pregunta: PASO[s] }); else if (s === 'final') medir('quiz_result'); }
+  function medirRespuesta() {
+    var s = path[i], k = !R.camino ? [] : s === 'filtro' ? ['camino'] : s === 'q3' ? [c().q3.k] : s === 'q4' ? (c().q4.g ? c().q4.g.map(function (g) { return g.k; }) : c().q4.k ? [c().q4.k] : []) : s === 'hecho' || s === 'escala' ? [s] : [];
+    k.forEach(function (x) { arr(R[x]).forEach(function (v) { medir('quiz_answer', { paso: NUM[s], pregunta: PASO[s], respuesta: x === 'camino' ? c().n : String(v) }); }); });
+  }
+
+  function ir(d) { if (d > 0) medirRespuesta(); path = pasos(); i = Math.max(0, Math.min(path.length - 1, i + d)); medirPaso(); guardar(); pintar(); scrollTo(0, 0); }
 
   function opciones(k, o, multi) {
     var val = arr(R[k]);
