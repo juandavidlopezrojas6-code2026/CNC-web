@@ -85,7 +85,7 @@
     path = pasos();
     var s = path[i], h = '', n = NUM[s], listo = true, m = '';
     if (s === 'hero') {
-      h = '<div class="hero-q"><span class="badge">Simulación con IA, gratis</span><h1>Responde y mira cómo se vería tu cambio</h1><p class="sub">En menos de 2 minutos, una simulación realista con IA.</p><div class="arch" style="max-width:230px;margin:0 auto 18px"><img src="/img/fam-rostro.webp" alt=""></div><button class="btn wa go" data-next>Empezar</button></div>';
+      h = '<div class="hero-q"><span class="badge">Simulación con IA, gratis</span><h1>Responde y mira cómo se vería tu cambio</h1><p class="sub">En menos de 2 minutos, una simulación realista con IA.</p><div class="arch"><img src="/img/fam-rostro.webp" alt=""></div><button class="btn wa go" data-next>Empezar</button></div>';
     } else if (s === 'filtro') {
       h = '<h1>' + FILTRO.t + '</h1>' + opciones('camino', FILTRO.o);
     } else if (s === 'hecho') {
