@@ -336,18 +336,9 @@ h1 em,h2 em,h3 em{color:var(--teal);background:linear-gradient(transparent 64%,r
 /* Números de los detalles: solo con ?n=1 en el link */
 .dnum{position:absolute;z-index:30;top:10px;left:10px;width:34px;height:34px;border-radius:50%;background:#1f2430;color:#fff;font:600 15px/34px Poppins,sans-serif;text-align:center;box-shadow:0 0 0 3px #fff,0 4px 12px rgba(0,0,0,.35);letter-spacing:0;pointer-events:none}
 </style>
+<script src="/lp/rastreo.js"></script>
 <script>
-// Meta Pixel de C&C (Juan, 22 dic): visita + clics a WhatsApp/llamar (Contact) y a agendar (Schedule).
-!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '1131419339928138');
-// API de conversiones (función meta-capi en Supabase): cada evento sale por el Pixel y por el servidor con el mismo id.
-function cncCapi(name, extra) {
-  var id = Date.now() + '_' + Math.random().toString(36).slice(2, 11), ck = function (k) { var m = document.cookie.match('(?:^|; )' + k + '=([^;]*)'); return m ? m[1] : ''; };
-  var fbc = ck('_fbc'), fbclid = new URLSearchParams(location.search).get('fbclid'); if (!fbc && fbclid) fbc = 'fb.1.' + Date.now() + '.' + fbclid;
-  if (window.fbq) fbq('track', name, {}, { eventID: id });
-  try { fetch('https://giuprrtfmblfcxlxpibk.supabase.co/functions/v1/meta-capi', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.assign({ event_name: name, event_id: id, url: location.href, fbp: ck('_fbp'), fbc: fbc }, extra || {})) }); } catch (e) {}
-  return id;
-}
+// Visita + clics a WhatsApp/llamar (Contact) y a agendar (Schedule), Juan 22 dic.
 cncCapi('PageView');
 document.addEventListener('click', function (e) {
   var a = e.target.closest && e.target.closest('a[href]'); if (!a) return; var h = a.getAttribute('href');
