@@ -4,7 +4,7 @@
   var PIXEL = '1131419339928138', q = new URLSearchParams(location.search), DIAS90 = 7776000;
   function leer(k) { var m = document.cookie.match('(?:^|; )' + k + '=([^;]*)'); return m ? m[1] : ''; }
   function poner(k, v) { document.cookie = k + '=' + v + '; path=/; max-age=' + DIAS90 + '; SameSite=Lax' + (/(^|\.)cncwellnessmedspa\.com$/.test(location.hostname) ? '; domain=.cncwellnessmedspa.com' : ''); }
-  window.cncTest = (function () { try { if (q.get('test') === '1') localStorage.setItem('cnc_is_test', '1'); if (q.get('test') === '0') localStorage.removeItem('cnc_is_test'); return localStorage.getItem('cnc_is_test') === '1'; } catch (e) { return q.get('test') === '1'; } })();
+  window.cncTest = (function () { try { if (q.get('test') === '1') localStorage.setItem('cnc_is_test', '1'); if (q.get('test') === '0') localStorage.removeItem('cnc_is_test'); return q.get('demo') === '1' || localStorage.getItem('cnc_is_test') === '1'; } catch (e) { return q.get('test') === '1' || q.get('demo') === '1'; } })(); // ?demo=1 (encuesta) tampoco cuenta
   // Mismo visitante en analytics_events, landing_simulaciones y Meta (external_id).
   var visitante = null;
   try { visitante = localStorage.getItem('cnc_visitor_id'); if (!visitante) { visitante = crypto.randomUUID(); localStorage.setItem('cnc_visitor_id', visitante); } } catch (e) {}
