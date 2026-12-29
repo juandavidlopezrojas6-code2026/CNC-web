@@ -7,7 +7,7 @@
   var WA = '15616152777';
   var V = (window.LP && window.LP.variant) || 'A', q = new URLSearchParams(location.search), DEMO = q.get('demo') === '1';
   var el = document.getElementById('quiz');
-  var R = {}, path = [], i = 0, fotos = {}, sim = null, simId = null, simErr = null, enviado = false, vista = 'frente', modal = false;
+  var R = {}, path = [], i = 0, fotos = {}, sim = null, simId = null, puedeSim = true, datosP = null, simErr = null, enviado = false, vista = 'frente', modal = false;
   var estado = {};
   // Ilustración de línea (rostro de mujer) como guía de cada foto.
   var ICONO = {};
@@ -47,14 +47,14 @@
   function arr(v) { return Array.isArray(v) ? v : v ? [v] : []; }
   function c() { return CAM[R.camino]; }
 
-  // Pasos: hero, 1 filtro, 2 ¿alguna vez?, 3 fotos, 4, 5, 6 escala (+ pop-up de datos), cargando, final.
+  // Pasos: hero, 1 filtro, 2 ¿alguna vez?, 3, 4, 5 escala (+ pop-up de datos), 6 fotos, cargando, final.
   function pasos() {
     var p = ['hero', 'filtro'];
-    // Juan (20 dic 18:36): sin "¿sabes qué es?" y las fotos en el paso 3, cuando ya se sabe el camino.
-    if (R.camino) p.push('hecho', 'foto', 'q3', 'q4', 'escala', 'cargando', 'final');
+    // Juan (28 dic): casi todos se iban en las fotos; ahora van al final, después de dejar los datos (el lead ya quedó).
+    if (R.camino) p.push('hecho', 'q3', 'q4', 'escala', 'foto', 'cargando', 'final');
     return p;
   }
-  var NUM = { filtro: 1, hecho: 2, foto: 3, q3: 4, q4: 5, escala: 6 };
+  var NUM = { filtro: 1, hecho: 2, q3: 3, q4: 4, escala: 5, foto: 6 };
 
   // Pestaña "Landing" del panel: a qué paso llega cada persona y qué responde (sin nombre, contacto, fotos ni texto libre).
   var PASO = { filtro: FILTRO.t, hecho: '¿Se ha hecho antes este tratamiento?', foto: 'Subir las 2 fotos', q3: '¿Qué le gustaría lograr?', q4: 'Detalles de su caso', escala: '¿Qué tan importante es este cambio?' }, vistos = {};
@@ -106,6 +106,9 @@
       } else { h = '<h2>' + b.t + '</h2>' + opciones(b.k, b.o); listo = !!R[b.k]; }
     } else if (s === 'escala') {
       h = '<h2>' + c().esc + '</h2><p class="hint" style="margin-top:0">Del 1 al 5</p><div class="scale opts">' + [1, 2, 3, 4, 5].map(function (x) { return '<button type="button" class="opt' + (R.escala === x ? ' on' : '') + '" data-k="escala" data-v="' + x + '">' + x + '</button>'; }).join('') + '</div><div class="scale-l"><span>Casi nada</span><span>Muchísimo</span></div>';
+    } else if (s === 'foto' && !puedeSim) {
+      h = '<h2>' + esc((R.nombre || '').trim().split(' ')[0]) + ', ya recibimos tus datos</h2><div class="aviso" style="background:var(--teals);color:#1f3d3e">Ya generaste tus 2 simulaciones con este correo o celular. Andrea te muestra tu caso en tu valoración.</div>';
+      listo = false;
     } else if (s === 'foto') {
       h = '<h2>Sube ' + lados().length + ' fotos para tu simulación</h2><p class="hint" style="margin-top:0">' + (R.camino === 'labios' ? 'Fotos de cerca de tus labios, sin labial. ' : '') + 'Con buena luz, sin filtros ni maquillaje fuerte. Tus fotos son privadas: solo las ve el equipo de C&amp;C.</p><div class="fotos' + (lados().length === 2 ? ' dos' : '') + '">' +
         lados().map(function (l) {
@@ -120,24 +123,26 @@
     } else if (s === 'final') {
       h = final();
     }
+    // Juan (28 dic): apenas deja sus datos puede agendar sin hacer la simulación; el botón del final se queda.
+    var agendar = s !== 'foto' ? '' : '<div class="aviso" style="margin-top:16px">¿Prefieres hablar directo con Andrea?<a class="btn wa" style="margin-top:10px" data-lead="whatsapp" href="' + waLink() + '" target="_blank" rel="noopener">Agendar mi cita</a></div>';
     if (modal && s === 'escala') {
       var ok = (R.nombre || '').trim().length > 1 && (R.telefono || '').replace(/\D/g, '').length >= 10 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test((R.correo || '').replace(/\s/g, '')) && R.permiso && R.contacto;
       m = '<div class="modal" data-cerrar><div class="caja" role="dialog" aria-modal="true"><button type="button" class="x" data-cerrar aria-label="Cerrar">×</button>' +
-        '<p class="eyebrow" style="text-align:center">Tu simulación está a un paso</p><h2>Para desbloquear tu resultado, llena tus datos</h2>' +
+        '<p class="eyebrow" style="text-align:center">Casi listo</p><h2>Déjanos tus datos para preparar tu simulación</h2><p class="hint" style="margin:0 0 10px;text-align:center">Después subes 2 fotos y ves tu resultado.</p>' +
         '<input class="in" data-txt="nombre" placeholder="Tu nombre" autocomplete="name" value="' + esc(R.nombre || '') + '">' +
         '<input class="in" data-txt="telefono" placeholder="Tu teléfono (WhatsApp)" inputmode="tel" autocomplete="tel" value="' + esc(R.telefono || '') + '">' +
         '<input class="in" data-txt="correo" placeholder="Tu correo" type="email" autocomplete="email" value="' + esc(R.correo || '') + '">' +
         '<label class="perm"><input type="checkbox" data-chk="permiso"' + (R.permiso ? ' checked' : '') + '><span>Acepto que C&amp;C use mis fotos solo para esta simulación y me contacte sobre mi valoración. <a href="/#/politica-privacidad" target="_blank">Privacidad</a></span></label>' +
-        '<button class="btn wa go" data-iniciar' + (ok ? '' : ' disabled') + '>Iniciar mi simulación</button></div></div>';
+        '<button class="btn wa go" data-iniciar' + (ok ? '' : ' disabled') + '>Continuar</button></div></div>';
     }
     if (n) h = cabeza(n) + '<div class="q">' + h + '</div>';
     if (n && s !== 'filtro' && s !== 'hecho' && s !== 'sabes') {
-      var sig = s === 'escala' ? 'Ver mi simulación' : 'Siguiente';
+      var sig = s === 'escala' ? 'Ver mi simulación' : s === 'foto' ? 'Ver mi simulación' : 'Siguiente';
       var dis = s === 'escala' ? !R.escala : !listo;
-      h += '<button class="btn wa go" data-next' + (dis ? ' disabled' : '') + '>' + sig + '</button>';
-      if (s === 'foto') h += '<p class="note" style="text-align:center">Falta poco para ver tu resultado</p>';
+      if (!(s === 'foto' && !puedeSim)) h += '<button class="btn wa go" data-next' + (dis ? ' disabled' : '') + '>' + sig + '</button>';
+      if (s === 'foto' && puedeSim) h += '<p class="note" style="text-align:center">Falta poco para ver tu resultado</p>';
     }
-    return h + m;
+    return h + agendar + m;
   }
 
   function sugeridos() {
@@ -162,7 +167,7 @@
     return { labios: 'relleno de labios', armonizacion: 'armonización facial', rejuvenecimiento: 'suavizar mis líneas de expresión' }[R.camino] || 'mi valoración';
   }
   function resumen() {
-    var p = ['Quiero agendar una valoración para ' + objetivo() + '.', 'Soy ' + (R.nombre || '').trim() + ' e hice la simulación con IA en la web.'];
+    var p = ['Quiero agendar una valoración para ' + objetivo() + '.', 'Soy ' + (R.nombre || '').trim() + (sim ? ' e hice la simulación con IA en la web.' : ' y respondí la encuesta de la web.')];
     if (R.tipo) p.push('Quiero mejorar: ' + R.tipo + '.');
     if (R.zonas) p.push('Zonas: ' + arr(R.zonas).join(', ') + '.');
     if (R.meta) p.push('Busco: ' + arr(R.meta).join(', ') + '.');
@@ -187,8 +192,9 @@
     return '<ul class="trat" style="margin-top:12px">' + t.map(function (x) { return '<li><strong style="font-weight:500">' + x[0] + ':</strong> ' + x[1] + '</li>'; }).join('') + '</ul><p class="hint" style="margin-top:4px">Tiempos aproximados. Los resultados varían de persona a persona.</p>';
   }
 
+  function waLink() { return 'https://wa.me/' + WA + '?text=' + encodeURIComponent(resumen()); }
   function final() {
-    var t = sugeridos(), wa = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(resumen());
+    var t = sugeridos(), wa = waLink();
     var tabs = sim ? '<div class="tabs">' + lados().filter(function (l) { return sim[l[0]]; }).map(function (l) { return '<button type="button" class="opt' + (vista === l[0] ? ' on' : '') + '" data-vista="' + l[0] + '">' + l[1] + '</button>'; }).join('') + '</div>' : '';
     var img = sim ? tabs + '<div class="ba" id="ba" style="aspect-ratio:' + (R.camino === 'labios' ? '5/4' : '3/4') + '"><img src="' + sim[vista] + '" alt="Simulación con IA"><div class="top"><img src="' + fotos[vista] + '" alt="Tu foto"></div><div class="line"></div><span class="tag" style="left:10px">Antes</span><span class="tag" style="right:10px">Simulación IA</span><input type="range" min="0" max="100" value="50" aria-label="Comparar antes y simulación"></div><p class="hint" style="text-align:center;margin-top:6px">Desliza para comparar</p>' + tiempos()
       : '<div class="aviso" style="background:var(--teals);color:#1f3d3e">' + esc(simErr || 'No pudimos hacer la simulación ahora.') + ' Andrea te la muestra en tu valoración.</div>';
@@ -271,19 +277,29 @@
   }
 
   // Si Android recarga la página al volver del selector de fotos, se retoma donde iba.
-  function guardar() { try { sessionStorage.setItem('cnc_quiz', JSON.stringify({ R: R, i: i, fotos: fotos })); } catch (e) {} }
-  try { var g = JSON.parse(sessionStorage.getItem('cnc_quiz') || 'null'); if (g && g.R && !DEMO) { R = g.R; fotos = g.fotos || {}; path = pasos(); i = Math.min(g.i, Math.max(0, path.indexOf('escala'))); } } catch (e) {}
+  function guardar() { try { sessionStorage.setItem('cnc_quiz', JSON.stringify({ R: R, i: i, fotos: fotos, simId: simId, puedeSim: puedeSim })); } catch (e) {} }
+  try { var g = JSON.parse(sessionStorage.getItem('cnc_quiz') || 'null'); if (g && g.R && !DEMO) { R = g.R; fotos = g.fotos || {}; simId = g.simId || null; puedeSim = g.puedeSim !== false; path = pasos(); i = Math.min(g.i, Math.max(0, path.indexOf(simId ? 'foto' : 'escala'))); } } catch (e) {}
 
+  function post(b) { return fetch(FN, { method: 'POST', headers: { apikey: KEY, Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json' }, body: JSON.stringify(b) }).then(function (r) { return r.json(); }); }
+  function cuerpo() {
+    var datos = {}; Object.keys(R).forEach(function (k) { if (['nombre', 'telefono', 'correo'].indexOf(k) < 0) datos[k] = R[k]; });
+    return { nombre: R.nombre.trim(), telefono: R.telefono.trim(), correo: R.correo.replace(/\s/g, ''), variante: V, respuestas: datos, visitante: (function () { try { return localStorage.getItem('cnc_visitor_id'); } catch (e) { return null; } })() };
+  }
+  // Juan (28 dic): al dejar los datos ya queda el lead (Supabase + GHL + Meta), aunque nunca suba las fotos.
+  function enviarDatos() {
+    if (simId || datosP) return;
+    if (window.LPsend) window.LPsend('lead', 'formulario', { em: (R.correo || '').replace(/\s/g, ''), ph: R.telefono || '' });
+    if (DEMO) { datosP = Promise.resolve(); return; }
+    datosP = post(Object.assign({ accion: 'datos' }, cuerpo())).then(function (j) { if (j.ok && j.id) { simId = j.id; puedeSim = j.sim !== false; guardar(); if (path[i] === 'foto') pintar(); } }).catch(function () {});
+  }
   function simular() {
     if (enviado) return; enviado = true;
     try { sessionStorage.removeItem('cnc_quiz'); } catch (e) {}
-    if (window.LPsend) window.LPsend('lead', 'formulario', { em: (R.correo || '').replace(/\s/g, ''), ph: R.telefono || '' });
     if (DEMO) { setTimeout(function () { sim = fotos; listoSim(); }, 2500); return; }
-    var datos = {}; Object.keys(R).forEach(function (k) { if (['nombre', 'telefono', 'correo'].indexOf(k) < 0) datos[k] = R[k]; });
-    fetch(FN, { method: 'POST', headers: { apikey: KEY, Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ nombre: R.nombre.trim(), telefono: R.telefono.trim(), correo: R.correo.replace(/\s/g, ''), variante: V, respuestas: datos, fotos: (function () { var o = {}; lados().forEach(function (l) { o[l[0]] = fotos[l[0]]; }); return o; })(), visitante: (function () { try { return localStorage.getItem('cnc_visitor_id'); } catch (e) { return null; } })() }) })
-      .then(function (r) { return r.json(); })
-      .then(function (j) { simId = j.id || null; if (j.ok && j.imagenes && j.imagenes.frente) sim = j.imagenes; else simErr = j.error || null; if (!simErr && !sim) simErr = 'No pudimos hacer la simulación ahora.'; })
+    var f = {}; lados().forEach(function (l) { f[l[0]] = fotos[l[0]]; });
+    // Si guardar los datos falló, se manda todo junto como antes (la función crea la fila y el contacto).
+    (datosP || Promise.resolve()).then(function () { return post(simId ? { id: simId, fotos: f } : Object.assign(cuerpo(), { fotos: f })); })
+      .then(function (j) { simId = j.id || simId; if (j.ok && j.imagenes && j.imagenes.frente) sim = j.imagenes; else simErr = j.error || null; if (!simErr && !sim) simErr = 'No pudimos hacer la simulación ahora.'; })
       .catch(function () { simErr = 'No pudimos hacer la simulación ahora.'; })
       .then(listoSim);
   }
@@ -296,10 +312,10 @@
     }
     if (e.target.hasAttribute('data-cerrar')) { modal = false; return pintar(); }
     var t = e.target.closest('button'); if (!t) return;
-    if (t.hasAttribute('data-iniciar')) { modal = false; simular(); return ir(1); }
+    if (t.hasAttribute('data-iniciar')) { modal = false; enviarDatos(); return ir(1); }
     if (t.hasAttribute('data-back')) return ir(-1);
     if (t.hasAttribute('data-vista')) { vista = t.getAttribute('data-vista'); return pintar(); }
-    if (t.hasAttribute('data-next')) { if (path[i] === 'escala') { modal = true; return pintar(); } return ir(1); }
+    if (t.hasAttribute('data-next')) { if (path[i] === 'escala') { if (simId || datosP) return ir(1); modal = true; return pintar(); } if (path[i] === 'foto') simular(); return ir(1); }
     var k = t.getAttribute('data-k'); if (!k) return;
     var v = k === 'escala' ? +t.getAttribute('data-v') : t.getAttribute('data-v');
     if (t.hasAttribute('data-multi')) { var a = arr(R[k]).slice(), j = a.indexOf(v); if (j > -1) a.splice(j, 1); else a.push(v); R[k] = a; return pintar(); }
